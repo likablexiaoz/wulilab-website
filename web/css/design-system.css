@@ -1,0 +1,532 @@
+/* DESIGN.md 本地试运行：前台视觉规范补丁 */
+:root {
+  --brand-ink: #05210F;
+  --radius-action: 6px;
+  --radius-card: 14px;
+}
+html[data-theme="light"] {
+  --brand-ink: #FFFFFF;
+}
+
+/* 可见焦点：覆盖所有可能获得焦点的元素 */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* 按钮层级 */
+.btn,
+.btn.sm,
+.btn.primary,
+.btn.btn-primary {
+  border-radius: var(--radius-action);
+  min-height: 40px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.btn.sm {
+  min-height: 34px;
+  padding: 6px 12px;
+}
+.btn.primary,
+.btn.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--brand-ink);
+}
+.btn.primary:hover,
+.btn.btn-primary:hover {
+  filter: brightness(1.06);
+}
+.btn.danger {
+  color: var(--c-red);
+  border-color: rgba(251, 113, 133, .36);
+  background: rgba(251, 113, 133, .08);
+}
+.btn.ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* 表单可读性 */
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  min-height: 44px;
+  border-radius: var(--radius-action);
+  color: var(--text-1);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+}
+input::placeholder,
+textarea::placeholder { color: var(--text-3); }
+textarea { min-height: 88px; line-height: 1.6; resize: vertical; }
+
+/* 卡片表面层级：靠细线，不靠重阴影 */
+.card,
+.wb-card,
+.auth-card,
+.map-card,
+.teach-panel,
+.quick-filters,
+.today-panel,
+.catalog-card,
+.course-card,
+.topic-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.card:hover,
+.catalog-card:hover,
+.course-card:hover,
+.topic-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+/* 表格操作按钮 */
+.row-actions,
+.wb-record-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-action);
+  background: var(--surface-2);
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.link-btn.red { color: var(--c-red); border-color: rgba(251,113,133,.32); }
+
+/* P1：首页首屏与卡片精修 */
+.hero,
+.hero-feature {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.hero::after { display: none; }
+.hero h1,
+.hero-feature h1 {
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+.hero .lede,
+.hero-feature .lede {
+  max-width: 52ch;
+  line-height: 1.7;
+}
+.hero-proof {
+  border-top: 1px solid var(--border);
+  margin-top: var(--sp-4);
+}
+.hero-showcase {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.hero-showcase:hover {
+  border-color: var(--primary-line);
+  box-shadow: var(--shadow-sm);
+}
+.showcase-caption strong {
+  font-size: var(--fs-24);
+  letter-spacing: -0.03em;
+}
+.block,
+.block + .block {
+  margin-top: var(--sp-6);
+}
+.quick-filters {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.qf-chip {
+  border-radius: var(--radius-action);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.catalog-card,
+.course-card,
+.topic-card {
+  padding: var(--sp-3);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.catalog-card:hover,
+.course-card:hover,
+.topic-card:hover {
+  border-color: var(--primary-line);
+  box-shadow: var(--shadow-sm);
+}
+.catalog-card h3,
+.course-card h3,
+.topic-card h3 {
+  letter-spacing: -0.01em;
+}
+
+/* P2：演示页与分类页精修 */
+.page-head {
+  margin: var(--sp-4) 0 var(--sp-3);
+}
+.page-head h1 {
+  font-size: var(--fs-32);
+  letter-spacing: -0.02em;
+}
+.page-head .lede {
+  max-width: 70ch;
+  line-height: 1.7;
+}
+
+.render-toolbar,
+.catalog-toolbar {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.render-toolbar .btn,
+.catalog-toolbar .btn {
+  border-radius: var(--radius-action);
+  min-height: 34px;
+  padding: 6px 10px;
+}
+.render-toolbar .content-picker,
+.catalog-search input {
+  border-radius: var(--radius-action);
+  background: var(--surface-2);
+}
+.mode-badge {
+  border: 1px solid var(--primary-line);
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 4px 10px;
+}
+.render-stage {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
+}
+.teach-panel {
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.teach-meta,
+.teach-step {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.teach-kp,
+.teacher-nav-btn {
+  border-radius: var(--radius-action);
+}
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.catalog-search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.catalog-search input {
+  min-width: 240px;
+}
+.catalog-meta {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* P3：用户后台与班主任工作台精修 */
+.account-bar,
+.weekly-card,
+.today-panel,
+.wb-card,
+.wb-summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.today-panel {
+  border-left: 2px solid var(--primary);
+}
+.profile-tabs {
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.ptab {
+  border-radius: var(--radius-action);
+  border-bottom-color: transparent;
+  min-height: 40px;
+  padding: 8px 14px;
+}
+.ptab.is-active {
+  background: var(--primary-soft);
+  border-bottom-color: var(--primary);
+}
+.profile-list .item,
+.wb-record,
+.mini-kpi {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.wb-grid {
+  gap: var(--sp-2);
+}
+.wb-backup .btn {
+  min-height: 36px;
+}
+.wb-form input,
+.wb-form select,
+.wb-form textarea,
+.wb-add-student input {
+  border-radius: var(--radius-action);
+  min-height: 44px;
+  font-size: 16px;
+}
+
+/* P4：登录注册与表单精修 */
+.auth-card {
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  padding: clamp(24px, 4vw, 40px);
+}
+.auth-card .form-row {
+  gap: 8px;
+  margin-top: var(--sp-2);
+}
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+  min-height: 44px;
+  font-size: 16px;
+  border-radius: var(--radius-action);
+}
+.auth-card .btn {
+  min-height: 44px;
+  border-radius: var(--radius-action);
+}
+.auth-hint button {
+  min-height: 32px;
+  border-radius: var(--radius-action);
+}
+.auth-foot a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--primary-line);
+}
+.form-error {
+  border-radius: var(--radius-action);
+}
+
+/* P5：课程页与章节地图精修 */
+.course-card,
+.map-card,
+.roadmap-card,
+.roadmap-overview,
+.chapter {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.course-card:hover,
+.map-card:hover,
+.roadmap-card:hover,
+.chapter:hover {
+  border-color: var(--primary-line);
+  box-shadow: var(--shadow-sm);
+}
+.course-badge,
+.map-demo,
+.chapter-idx,
+.roadmap-grade {
+  border-radius: var(--radius-action);
+}
+.map-demo {
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.map-demo:hover {
+  color: var(--primary);
+  border-color: var(--primary-line);
+}
+.roadmap-overview-meta b,
+.roadmap-count {
+  font-family: var(--font-mono);
+}
+.roadmap-card h3 {
+  letter-spacing: -0.01em;
+}
+
+/* P6：学习路径页精修 */
+.roadmap-overview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.roadmap-ring {
+  border-width: 1px;
+  box-shadow: none;
+}
+.roadmap-list::before {
+  background: var(--border);
+  opacity: 1;
+}
+.roadmap-node {
+  border-radius: 10px;
+  border-width: 1px;
+}
+.roadmap-card {
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.roadmap-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+.roadmap-next {
+  border-radius: var(--radius-action);
+  border: 1px solid var(--border);
+}
+
+/* P7：公告页与题目演示页精修 */
+.notice-filters,
+.qd-toolbar {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.notice-list,
+.qd-list {
+  display: grid;
+  gap: var(--sp-2);
+}
+.notice-item,
+.qd-item,
+.qd-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.notice-item:hover,
+.qd-item:hover {
+  border-color: var(--primary-line);
+  box-shadow: var(--shadow-sm);
+}
+.notice-modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.qd-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.qd-empty {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-card);
+}
+.qd-stat b {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+.notice-item-meta {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* P8：全站移动端与无障碍收尾 */
+html { scroll-padding-top: 80px; }
+body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-wrap table { min-width: 640px; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms;
+    animation-iteration-count: 1;
+    transition-duration: .01ms;
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .container {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .btn,
+  .btn.sm,
+  .chip,
+  .ptab,
+  .link-btn,
+  input,
+  select,
+  textarea { min-height: 44px; }
+  .table-wrap table { min-width: 560px; }
+  .btn,
+  .btn.sm { min-height: 44px; }
+  .row-actions,
+  .wb-record-actions { flex-direction: column; align-items: stretch; }
+  .link-btn { width: 100%; min-height: 44px; }
+  .card,
+  .wb-card,
+  .auth-card,
+  .map-card { border-radius: var(--radius-card); }
+  .block,
+  .block + .block { margin-top: var(--sp-4); }
+  .catalog-toolbar { align-items: stretch; }
+  .catalog-search { width: 100%; }
+  .catalog-search input { width: 100%; min-width: 0; }
+  .wb-grid { grid-template-columns: 1fr; }
+  .profile-tabs { overflow-x: auto; }
+  .ptab { flex: none; }
+  .map-grid { grid-template-columns: 1fr; }
+  .roadmap-overview { grid-template-columns: 96px minmax(0, 1fr); }
+  .roadmap-ring { width: 88px; height: 88px; }
+  .qd-workbench { grid-template-columns: 1fr; }
+  .notice-filters input,
+  .qd-toolbar input,
+  .qd-toolbar select { width: 100%; }
+}

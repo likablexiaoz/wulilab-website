@@ -1,0 +1,196 @@
+/* Admin Premium — 本地试运行：后台管理高级视觉补丁 */
+:root {
+  --admin-accent: #9BE6B8;
+  --admin-accent-ink: #023C2D;
+  --admin-ink: #1D3A31;
+  --admin-muted: #5F7769;
+  --admin-line: #D6E8DA;
+  --admin-surface: rgba(255, 255, 255, .86);
+  --admin-radius: 16px;
+  --admin-shadow: 0 14px 34px rgba(2, 60, 45, .08);
+}
+
+body {
+  background:
+    radial-gradient(780px 460px at 8% -8%, rgba(185,238,154,.35), transparent 62%),
+    radial-gradient(720px 460px at 92% 2%, rgba(155,230,184,.30), transparent 60%),
+    radial-gradient(760px 520px at 72% 96%, rgba(15,118,110,.08), transparent 62%),
+    #E1ECE2;
+  color: var(--admin-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 顶栏：轻玻璃 + 精密边框 */
+.topbar {
+  background: rgba(255,255,255,.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(23,32,51,.08);
+}
+.brand .logo {
+  background: var(--admin-accent);
+  color: var(--admin-accent-ink);
+  box-shadow: 0 0 0 3px rgba(155,230,184,.30);
+}
+.top-link.active {
+  background: var(--admin-accent);
+  border-color: var(--admin-accent);
+  color: var(--admin-accent-ink);
+}
+.api-badge {
+  border: 1px solid rgba(22,135,103,.18);
+  box-shadow: 0 0 0 3px rgba(22,135,103,.06);
+}
+
+/* 主按钮：亮色焦点，深色文字 */
+.btn.primary {
+  background: var(--admin-accent);
+  border-color: var(--admin-accent);
+  color: var(--admin-accent-ink);
+  box-shadow: 0 8px 20px rgba(20,122,78,.20);
+}
+.btn.primary:hover {
+  background: #C9F5AE;
+  border-color: #C9F5AE;
+  color: var(--admin-accent-ink);
+}
+
+/* 后台首页英雄区 */
+.admin-hero {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  margin-bottom: 18px; padding: 24px 26px;
+  background: var(--admin-surface); border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius); backdrop-filter: blur(16px);
+  box-shadow: var(--admin-shadow);
+}
+.admin-hero .eyebrow {
+  display: block; margin-bottom: 6px; color: #0B6840;
+  font-size: 11px; font-weight: 700; letter-spacing: .16em;
+}
+.admin-hero h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -.03em; line-height: 1.2; }
+.admin-hero p { margin: 0; color: var(--admin-muted); font-size: 14px; max-width: 68ch; }
+.admin-hero-meta {
+  display: flex; gap: 18px; flex-wrap: wrap; color: var(--admin-muted); font-size: 12px;
+}
+.admin-hero-meta b { display: block; color: var(--admin-ink); font-family: var(--font-mono); font-size: 18px; }
+
+/* 卡片、KPI、表格 */
+.card,
+.stat,
+.kpi,
+.wrap > .card {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.stat,
+.kpi { position: relative; overflow: hidden; }
+.stat::before,
+.kpi::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--admin-accent);
+}
+.stat .n,
+.kpi .n { font-size: 28px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.stats-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 18px; padding: 22px 24px;
+  background: var(--admin-surface); border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius); box-shadow: var(--admin-shadow);
+}
+.stats-head h2 { font-size: 24px; letter-spacing: -.03em; margin: 0; }
+
+.grid thead th {
+  position: sticky; top: 56px; z-index: 2;
+  background: rgba(243,251,245,.96);
+  backdrop-filter: blur(8px);
+}
+.grid tbody tr:hover td { background: rgba(155,230,184,.16); }
+
+/* KPI 与看板卡片的微交互 */
+.stat:hover,
+.kpi:hover,
+.card:hover { border-color: rgba(155,230,184,.85); }
+.stat,
+.kpi,
+.card { transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+.stat:hover,
+.kpi:hover { transform: translateY(-2px); }
+
+/* 抽屉与弹层更轻盈 */
+.drawer,
+.profile-drawer,
+.modal-card {
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(18px);
+}
+
+/* 文字排版修正：放大、拉开行距、减少过密卡片
+   注意：本文件在 stats.css / course-admin.css 之前加载，
+   因此统一用 body 前缀提升优先级，确保放大后的字号真正生效。 */
+body { font-size: 16px; line-height: 1.7; }
+body .brand { font-size: 16px; }
+body .top-link { font-size: 14px; }
+body .section-title { font-size: 24px; }
+body .card-head h3 { font-size: 17px; }
+body .hint, body .muted { font-size: 13px; }
+body .stats-head .muted { font-size: 14px; }
+
+body .stats,
+body .kpi-grid {
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 16px;
+}
+body .stat,
+body .kpi { padding: 20px; }
+body .stat .n { font-size: 32px; }
+body .stat .l { font-size: 14px; margin-top: 8px; }
+body .kpi .n { font-size: 30px; }
+body .kpi .l { font-size: 14px; margin-top: 8px; }
+
+body .stats-head h2 { font-size: 26px; }
+body .card-body { padding: 20px; }
+body .stat-cols { align-items: start; }
+body #categoryDist { max-height: 420px; overflow-y: auto; padding-right: 6px; }
+body .dist-row .dl { font-size: 13px; }
+body .legend-row { font-size: 13px; }
+body .trend-axis span { font-size: 12px; }
+body .act-item { font-size: 14px; }
+body .act-time { font-size: 12px; }
+body .mini-empty { font-size: 13px; }
+
+body .form-row label { font-size: 14px; margin-bottom: 8px; }
+body .form-row input,
+body .form-row select,
+body .form-row textarea {
+  font-size: 16px;
+  min-height: 44px;
+  padding: 10px 12px;
+  line-height: 1.6;
+}
+body .grid { font-size: 14px; }
+body .grid th { font-size: 13px; padding: 12px 14px; }
+body .grid td { padding: 13px 14px; }
+body .detail-body { font-size: 14px; line-height: 1.7; }
+
+body.admin-teaching .card { padding: 24px; }
+body.admin-teaching .card > h2 { font-size: 19px; margin-bottom: 12px; }
+body.admin-teaching .card > p { font-size: 14px; line-height: 1.7; }
+body.admin-teaching .form-row { max-width: 760px; gap: 8px; margin-bottom: 14px; }
+body.admin-teaching textarea { min-height: 96px; }
+body.admin-teaching pre { font-size: 13.5px; line-height: 1.7; padding: 16px; }
+body.admin-teaching .item-check { font-size: 14px; }
+body.admin-teaching .item-check .ic-no { font-size: 12px; }
+body.admin-teaching .plan-preview { font-size: 13.5px; line-height: 1.7; padding: 16px; }
+
+@media (max-width: 768px) {
+  body .admin-hero { padding: 18px; }
+  body .admin-hero h1 { font-size: 24px; }
+  body .stats-head { padding: 18px; }
+  body .stats,
+  body .kpi-grid { grid-template-columns: 1fr; }
+  body.admin-teaching .card { padding: 18px; }
+}

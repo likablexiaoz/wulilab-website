@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户后台｜物理动画实验室</title>
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="用户后台：查看账号信息、学习进度、收藏、笔记与学习轨迹。">
+  <meta name="theme-color" content="#147A4E">
+  <link rel="canonical" href="/profile">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="物理动画实验室 · 1000+ 在线动画">
+  <meta property="og:title" content="用户后台">
+  <meta property="og:description" content="查看账号信息、学习进度、收藏与笔记。">
+  <meta property="og:url" content="/profile">
+  <meta property="og:image" content="/images/og-cover.png">
+  <link rel="stylesheet" href="/css/tokens.css?wide=5">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css?v=2">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/profile.css?account=2">
+  <link rel="stylesheet" href="/css/responsive.css?gutter=3">
+  <link rel="stylesheet" href="/css/ambient.css?stars=3">
+  <link rel="stylesheet" href="/css/theme.css?v=32">
+  <link rel="stylesheet" href="/css/design-system.css?v=ds10">
+  <link rel="stylesheet" href="/css/forest-profile.css?forest=4">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="物理动画">
+</head>
+<body class="profile-page">
+  <!-- 两侧留白区环境装饰：仅宽屏显示，不承载信息 -->
+  <div class="ambient left" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span>
+    <span class="readout"></span>
+    <span class="node n1" data-label="A1"></span>
+    <span class="node n2" data-label="A2"></span>
+  </div>
+  <div class="ambient right" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span>
+    <span class="readout"></span>
+  </div>
+
+  <div data-slot="header"></div>
+
+  <main class="site-main">
+    <div class="container">
+      <nav class="crumb" aria-label="面包屑"><ol><li><a href="/index.html">首页</a></li><li><span>用户后台</span></li></ol></nav>
+
+      <div class="profile-shell">
+        <aside class="profile-sidebar" id="profileSidebar" aria-label="用户后台导航">
+          <a class="pside-brand" href="/profile">
+            <span class="pside-logo" aria-hidden="true">物</span>
+            <span class="pside-brand-text"><b>用户后台</b><small>学生 / 教师学习中心</small></span>
+          </a>
+          <span class="pside-group">学习中心</span>
+          <div class="pside-nav" role="tablist" aria-label="学习中心导航" aria-orientation="vertical">
+            <button class="ptab pside-link is-active" type="button" data-tab="progress" role="tab" id="tab-progress" aria-selected="true" aria-controls="panel-progress">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2.5-6 3 11 2.5-5H20"/></svg>
+              <span>学习进度</span>
+            </button>
+            <button class="ptab pside-link" type="button" data-tab="favorites" role="tab" id="tab-favorites" aria-selected="false" aria-controls="panel-favorites">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+              <span>收藏夹</span>
+            </button>
+            <button class="ptab pside-link" type="button" data-tab="notes" role="tab" id="tab-notes" aria-selected="false" aria-controls="panel-notes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8.5 10h7M8.5 14h5"/></svg>
+              <span>笔记</span>
+            </button>
+            <button class="ptab pside-link" type="button" data-tab="answers" role="tab" id="tab-answers" aria-selected="false" aria-controls="panel-answers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              <span>学习轨迹</span>
+            </button>
+            <button class="ptab pside-link" type="button" data-tab="mistakes" role="tab" id="tab-mistakes" aria-selected="false" aria-controls="panel-mistakes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10l6 6M15 10l-6 6"/></svg>
+              <span>错题本</span>
+            </button>
+            <button class="ptab pside-link" type="button" data-tab="extras" role="tab" id="tab-extras" aria-selected="false" aria-controls="panel-extras">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+              <span>学习工具</span>
+            </button>
+          </div>
+          <span class="pside-group">快捷入口</span>
+          <div class="pside-quick">
+            <a class="pside-link pside-quiet" href="/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+              <span>返回首页</span>
+            </a>
+            <a class="pside-link pside-quiet" id="psideHeadteacher" href="/headteacher" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+              <span>班主任工作台</span>
+            </a>
+            <a class="pside-link pside-quiet" id="psideAdmin" href="/admin" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span>管理后台</span>
+            </a>
+          </div>
+          <div class="pside-foot"><span class="pside-note">学习进度与笔记随账号跨设备同步</span></div>
+        </aside>
+        <div class="pside-backdrop" id="profileSideBackdrop" hidden></div>
+
+        <div class="profile-main">
+      <div class="page-head">
+        <button class="profile-side-toggle" id="profileSideToggle" type="button" aria-label="打开用户后台导航" aria-controls="profileSidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>后台导航</span>
+        </button>
+        <span class="eyebrow">ACCOUNT · 用户后台</span>
+        <h1>用户后台</h1>
+        <p class="lede">管理账号信息，汇总学习进度、收藏、笔记与学习轨迹。</p>
+      </div>
+
+      <div class="account-bar" id="accountBar"></div>
+
+      <section class="weekly-card" id="weeklyCard" aria-label="学习周报"></section>
+
+      <div class="stat-row">
+        <div class="stat-box"><div class="n" id="statLearned">0</div><div class="l">已学知识点</div></div>
+        <div class="stat-box"><div class="n" id="statProgress">0</div><div class="l">进度记录</div></div>
+        <div class="stat-box"><div class="n" id="statFav">0</div><div class="l">收藏</div></div>
+        <div class="stat-box"><div class="n" id="statNote">0</div><div class="l">笔记</div></div>
+      </div>
+
+      <!-- 学习进度 -->
+      <h2 class="sr-only">学习数据</h2>
+      <section class="tab-panel" id="panel-progress">
+        <div id="progressList" class="profile-list"></div>
+      </section>
+
+      <!-- 收藏夹 -->
+      <section class="tab-panel" id="panel-favorites" hidden>
+        <div id="favList" class="profile-list"></div>
+      </section>
+
+      <!-- 笔记 -->
+      <section class="tab-panel" id="panel-notes" hidden>
+        <form class="note-create" id="noteCreateForm">
+          <label for="noteContent">关联演示</label>
+          <select id="noteContent" required><option value="">加载中…</option></select>
+          <label for="noteBody">笔记内容</label>
+          <textarea id="noteBody" rows="3" placeholder="记录你的观察、结论或疑问…" required></textarea>
+          <div class="note-create-actions">
+            <button class="btn sm primary" type="submit">保存笔记</button>
+            <span class="note-create-status" id="noteCreateStatus" role="alert" hidden></span>
+          </div>
+        </form>
+        <div id="noteList" class="profile-list"></div>
+      </section>
+
+      <!-- 学习轨迹 -->
+      <section class="tab-panel" id="panel-answers" hidden>
+        <div id="answerList" class="timeline"></div>
+      </section>
+
+      <!-- 错题本 -->
+      <section class="tab-panel" id="panel-mistakes" hidden>
+        <div class="catalog-meta"><span>答错的题目会归集到这里，标为「已攻克」表示之后答对过。</span></div>
+        <div class="course-chapters" id="mistakeList"></div>
+        <div class="variation-list" id="variationList"></div>
+      </section>
+
+      <!-- 学习工具：公式收藏 / 步骤批注 / 掌握度 / 实验记录 -->
+      <section class="tab-panel" id="panel-extras" hidden>
+        <div class="extra-grid">
+          <div class="card card-body"><h3>公式收藏</h3><div id="extraFormulas" class="extra-list"></div></div>
+          <div class="card card-body"><h3>步骤批注</h3><div id="extraNotes" class="extra-list"></div></div>
+          <div class="card card-body"><h3>掌握度自评</h3><div id="extraMastery" class="extra-list"></div></div>
+          <div class="card card-body"><h3>实验记录</h3><div id="extraLogs" class="extra-list"></div></div>
+        </div>
+      </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+  <script src="/js/utils.js?v=utils2"></script>
+  <script src="/js/visitor.js"></script>
+  <script src="/js/layout.js?v=19"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/ambient.js"></script>
+  <script src="/js/seo.js?v=seo4"></script>
+  <script src="/js/profile-app.js?v=account6"></script>
+  <script src="/js/pwa.js?v=1" defer></script>
+</body>
+</html>

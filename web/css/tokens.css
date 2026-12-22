@@ -1,0 +1,101 @@
+/* ============================================================
+   Design Tokens — 高中物理教学网站
+   极简 · 科技感 · 层次感
+   所有视觉参数集中于此，修改本文件即可一键换主题。
+   ============================================================ */
+:root {
+  /* ---------- 色彩系统 ----------
+     交互主色为 primary / accent；内容区使用受控的分组强调色，
+     背景与正文仍保持中性，避免彩色元素影响阅读。 */
+  --bg: #F4FAF6;              /* 页面底：森林绿浅底 */
+  --surface: #FFFFFF;         /* 卡片 */
+  --surface-2: #EEF6F0;       /* 内嵌区块 */
+  --primary: #147A4E;         /* 主色：森林绿，交互、强调 */
+  --accent: #0B6840;          /* 辅色：深绿，数据、科技感点缀 */
+  --text-1: #023C2D;          /* 标题：墨绿 */
+  --text-2: #3B564A;          /* 正文 */
+  --text-3: #5F7769;          /* 辅助信息 */
+  --border: #D3E5D8;          /* 唯一边框色 */
+
+  /* 主色派生（透明态，用于光晕与描边，不新增色相） */
+  --primary-soft: rgba(20, 122, 78, .08);
+  --primary-line: rgba(20, 122, 78, .26);
+  --accent-soft: rgba(11, 104, 64, .08);
+
+  /* ---------- 三级投影 ---------- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+  --shadow-md: 0 4px 16px -4px rgba(15, 23, 42, .10);
+  --shadow-lg: 0 12px 32px -8px rgba(15, 23, 42, .16);
+
+  /* ---------- 字体 ----------
+     中文使用系统无衬线；数字、公式、数据使用等宽字体。 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* 字号阶梯：12 / 14 / 16 / 18 / 24 / 32 / 48 */
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+  --fs-48: 48px;
+
+  /* ---------- 8px 栅格 ----------
+     间距只允许使用以下值：8 / 16 / 24 / 32 / 48 / 64 / 96 / 120 */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 48px;
+  --sp-6: 64px;
+  --sp-7: 96px;
+  --sp-8: 120px;
+
+  /* ---------- 布局 ---------- */
+  --maxw: 2200px;             /* 内容最大宽度：PC 宽屏让 gutter 成为唯一留白来源，内容充分铺满 */
+  --page-gutter: clamp(12px, 3vw, 48px);   /* 页面两侧呼吸区：收窄留白，内容更铺满 */
+  --content-w: min(var(--maxw), calc(100vw - var(--page-gutter) * 2));  /* 自适应版心 */
+  --radius: 8px;              /* 卡片圆角，克制 */
+  --radius-sm: 6px;
+  --header-h: 64px;
+
+  /* ---------- 交互 ---------- */
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --dur: 200ms;               /* 所有过渡统一 200ms */
+  --dur-enter: 500ms;         /* 入场动画 500ms */
+  --ring: 0 0 0 3px var(--primary-soft);
+
+  /* ---------- 内容强调色：用于分组、题号与卡片标识 ---------- */
+  --c-green: #147A4E;
+  --c-orange: #B45309;
+  --c-red: #DC2626;
+  --c-violet: #6D28D9;
+  --c-sky: #0E7490;
+  --c-pink: #BE185D;
+  --c-green-soft: rgba(20, 122, 78, .10);
+  --c-orange-soft: rgba(180, 83, 9, .10);
+  --c-red-soft: rgba(220, 38, 38, .10);
+  --c-violet-soft: rgba(109, 40, 217, .10);
+  --c-sky-soft: rgba(14, 116, 144, .10);
+  --c-pink-soft: rgba(190, 24, 93, .10);
+}
+
+/* 语义化旧别名：兼容既有组件中残留的变量名，避免一次改动破坏功能 */
+:root {
+  --c-brand: var(--primary);
+  --c-brand-dark: var(--primary);
+  --c-brand-soft: var(--primary-soft);
+  --c-accent: var(--accent);
+  --c-ink: var(--text-1);
+  --c-ink-2: var(--text-2);
+  --c-ink-3: var(--text-3);
+  --c-bg: var(--bg);
+  --c-surface: var(--surface);
+  --c-surface-2: var(--surface-2);
+  --c-line: var(--border);
+  --c-ok: var(--primary);
+  --c-warn: var(--text-2);
+  --c-red: var(--text-1);
+  --radius-lg: var(--radius);
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物理动画演示｜参数调节与分步观察 - 物理动画实验室</title>
+  <meta name="description" content="在线观看高中物理动画演示，支持播放暂停、参数实时调节、分步观察与现象对比，适合课堂演示与课后复习。">
+  <meta name="keywords" content="物理动画演示,高中物理动画,参数调节,物理实验演示,分步讲解">
+  <meta name="theme-color" content="#147A4E">
+  <link rel="canonical" href="/demo">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="物理动画实验室 · 1000+ 在线动画">
+  <meta property="og:title" content="物理动画演示">
+  <meta property="og:description" content="在线调节参数、分步观察现象，把抽象物理规律看得见。">
+  <meta property="og:url" content="/demo">
+  <meta property="og:image" content="/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="物理动画演示">
+  <meta name="twitter:description" content="参数可调的高中物理动画演示。">
+  <meta name="twitter:image" content="/images/og-cover.png">
+  <link rel="stylesheet" href="/css/tokens.css?wide=5">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css?v=2">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/demo-frame.css?v=frame1">
+  <link rel="stylesheet" href="/css/responsive.css?gutter=3">
+  <link rel="stylesheet" href="/css/ambient.css?stars=3">
+  <link rel="stylesheet" href="/css/theme.css?v=32">
+  <link rel="stylesheet" href="/css/design-system.css?v=ds10">
+  <link rel="stylesheet" href="/css/bento-lab.css?v=bl2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="物理动画">
+</head>
+<body>
+  <!-- 两侧留白区环境装饰：仅宽屏显示，不承载信息 -->
+  <div class="ambient left" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span>
+    <span class="readout"></span>
+    <span class="node n1" data-label="A1"></span>
+    <span class="node n2" data-label="A2"></span>
+  </div>
+  <div class="ambient right" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span>
+    <span class="readout"></span>
+  </div>
+
+  <div data-slot="header"></div>
+
+  <main class="site-main">
+    <div class="container">
+      <nav class="crumb" aria-label="面包屑"><ol><li><a href="/index.html">首页</a></li><li><a href="/category">知识点分类</a></li><li><span id="crumbTitle">动画演示</span></li></ol></nav>
+      <div class="page-head">
+        <span class="eyebrow">DEMO · 动画演示</span>
+        <h1 id="demoTitle">动画演示</h1>
+        <p class="lede" id="demoBrief">正在加载演示…</p>
+      </div>
+
+      <div class="render-toolbar">
+        <label class="content-picker-label" for="contentPicker">选择演示</label>
+        <select class="content-picker" id="contentPicker" aria-label="选择演示内容"><option value="">加载中…</option></select>
+        <span class="mode-badge" id="modeBadge">—</span>
+        <span class="render-hint" id="renderHint"></span>
+        <button class="btn sm" id="favoriteBtn">☆ 收藏</button>
+        <button class="btn sm" id="noteBtn">记笔记</button>
+        <button class="btn sm" id="completeBtn">标记学完</button>
+        <button class="btn sm" id="shareBtn">复制分享链接</button>
+        <button class="btn sm" id="fullscreenBtn">全屏</button>
+        <a class="btn sm" id="backCourse" href="#" hidden>← 返回课程</a>
+      </div>
+
+      <div class="demo-note-panel" id="demoNotePanel" hidden>
+        <label for="demoNoteText">关于本演示的笔记</label>
+        <textarea id="demoNoteText" rows="3" placeholder="记录现象、结论或疑问…"></textarea>
+        <div class="demo-note-actions">
+          <button class="btn sm primary" id="demoNoteSave">保存笔记</button>
+          <button class="btn sm ghost" id="demoNoteCancel">取消</button>
+        </div>
+        <p class="demo-note-status" id="demoNoteStatus" role="alert" hidden></p>
+      </div>
+
+      <h2 class="sr-only">演示内容</h2>
+      <div class="render-stage" id="renderStage">
+        <div class="render-loading" id="renderLoading">演示加载中…</div>
+      </div>
+
+      <div class="render-error" id="renderError" hidden></div>
+      <section class="teach-panel" id="teachPanel" aria-label="教学讲解"></section>
+    </div>
+  </main>
+
+  <button class="fullscreen-exit" id="fullscreenExit" hidden aria-label="退出全屏">退出全屏 ✕</button>
+
+  <div data-slot="footer"></div>
+  <script src="/js/shield.js?v=1"></script>
+  <script src="/js/protect.js?v=1"></script>
+  <script src="/js/utils.js?v=utils2"></script>
+  <script src="/js/visitor.js"></script>
+  <script src="/js/layout.js?v=19"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/ambient.js"></script>
+  <script src="/js/seo.js?v=seo4"></script>
+  <script src="/js/demo-render.js?v=seo5"></script>
+  <script src="/js/teaching-app.js?v=notes1"></script>
+  <script src="/js/pwa.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* 课程管理样式 */
+.items-editor{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.items-head{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.items-head h3{margin:0;font-size:15px}
+.items-list{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:8px}
+.item-check{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:6px;font-size:13px;cursor:pointer}
+.item-check:hover{background:var(--bg)}
+.item-check input{accent-color:var(--blue)}
+.item-check .ic-no{color:var(--ink3);font-size:11px;min-width:34px}
+.item-check .ic-title{flex:1;color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:8px}
+.step-row{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.step-row .row-head{display:flex;gap:8px;align-items:center}
+.step-row .row-head .sel{width:110px}
+.step-row .step-title{flex:1}
+.step-row .step-duration{width:80px}
+.step-row textarea{margin-top:8px;width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;resize:vertical}
+.plan-preview{margin-top:12px;padding:12px;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}

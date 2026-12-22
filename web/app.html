@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>下载 App｜物理动画实验室 · 装进手机随时看动画</title>
+  <meta name="description" content="安装物理动画实验室 App（PWA）：桌面图标、全屏沉浸、已浏览动画离线回看；同时提供 Android WebView 原生工程。">
+  <meta name="theme-color" content="#147A4E">
+  <link rel="canonical" href="/app">
+  <meta name="robots" content="noindex,follow">
+  <link rel="stylesheet" href="/css/tokens.css?wide=5">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css?v=2">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css?gutter=3">
+  <link rel="stylesheet" href="/css/ambient.css?stars=3">
+  <link rel="stylesheet" href="/css/theme.css?v=32">
+  <link rel="stylesheet" href="/css/design-system.css?v=ds10">
+  <link rel="stylesheet" href="/css/bento-lab.css?v=bl2">
+  <style>
+    .app-page { padding: clamp(18px, 3vw, 36px) 0 48px; }
+    .app-hero {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(260px, .78fr); gap: clamp(20px, 4vw, 48px);
+      align-items: center; padding: clamp(20px, 3vw, 38px); border-radius: 24px;
+      border: 1px solid var(--border); background: linear-gradient(140deg, #FFFFFF 0%, #F1FAF4 55%, #E9F5EE 100%);
+      box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+    }
+    html[data-theme="dark"] .app-hero { background: linear-gradient(140deg, #12201a 0%, #0e1a14 60%, #0f2219 100%); }
+    .app-hero::before {
+      content: ""; position: absolute; right: -120px; top: -130px; width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(88, 228, 129, .28), transparent 68%); pointer-events: none;
+    }
+    .app-hero .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--primary); }
+    .app-hero .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--primary); border-radius: 2px; }
+    .app-hero h1 { margin: 10px 0 10px; font-size: clamp(26px, 3.6vw, 42px); line-height: 1.2; letter-spacing: -.02em; color: var(--text-1); }
+    .app-hero h1 em { font-style: normal; color: var(--primary); }
+    .app-hero .lede { margin: 0 0 18px; color: var(--text-2); font-size: 15.5px; line-height: 1.75; max-width: 46ch; }
+    .app-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .app-cta .btn { min-height: 46px; padding: 0 20px; border-radius: 12px; font-weight: 650; display: inline-flex; align-items: center; gap: 6px; }
+    .app-cta .btn.primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(20, 122, 78, .24); }
+    html[data-theme="dark"] .app-cta .btn.primary { color: #062014; }
+    .app-cta .btn:disabled { opacity: .75; box-shadow: none; }
+    .app-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .app-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font-size: 12px; }
+    .app-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+    .app-tip { margin-top: 14px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(217, 119, 6, .35); background: rgba(255, 247, 230, .9); color: #8A5A06; font-size: 13px; line-height: 1.65; }
+    html[data-theme="dark"] .app-tip { background: rgba(90, 66, 18, .35); color: #FCD34D; }
+    .phone {
+      width: min(250px, 78vw); margin: 0 auto; padding: 10px; border-radius: 34px; background: #0b1f17;
+      box-shadow: 0 26px 60px rgba(2, 60, 45, .28), inset 0 0 0 2px rgba(255, 255, 255, .06);
+    }
+    .phone-screen { border-radius: 26px; overflow: hidden; background: #F4FAF6; min-height: 430px; display: flex; flex-direction: column; }
+    html[data-theme="dark"] .phone-screen { background: #0b1510; }
+    .phone-notch { width: 72px; height: 16px; border-radius: 0 0 12px 12px; background: #0b1f17; margin: 0 auto; }
+    .phone-head { padding: 14px 14px 10px; display: flex; align-items: center; gap: 9px; background: linear-gradient(135deg, #147A4E, #0E7490); color: #fff; }
+    .phone-head img { width: 34px; height: 34px; border-radius: 10px; }
+    .phone-head b { font-size: 13px; display: block; line-height: 1.25; }
+    .phone-head small { font-size: 10.5px; opacity: .85; }
+    .phone-body { padding: 12px; display: grid; gap: 8px; }
+    .phone-tile { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 12px; background: #fff; border: 1px solid #D3E5D8; font-size: 12.5px; color: #023C2D; font-weight: 600; }
+    html[data-theme="dark"] .phone-tile { background: #142019; border-color: #263B30; color: #E8F3EC; }
+    .phone-tile i { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: rgba(20, 122, 78, .12); color: var(--primary); font-style: normal; font-size: 13px; }
+    .phone-foot { margin-top: auto; padding: 8px 14px 14px; display: flex; justify-content: space-around; color: #5F7769; font-size: 10px; }
+    .phone-foot span { display: grid; justify-items: center; gap: 2px; }
+    .phone-foot b { display: block; width: 22px; height: 22px; border-radius: 7px; background: rgba(20, 122, 78, .12); }
+    .app-sec { margin-top: clamp(26px, 4vw, 44px); }
+    .app-sec-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .app-sec-head h2 { margin: 0; font-size: clamp(20px, 2.4vw, 26px); color: var(--text-1); }
+    .app-sec-head p { margin: 0; color: var(--text-3); font-size: 13.5px; }
+    .app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .app-feature { padding: 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+    .app-feature .ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: rgba(20, 122, 78, .1); color: var(--primary); margin-bottom: 10px; }
+    .app-feature h3 { margin: 0 0 4px; font-size: 15px; color: var(--text-1); }
+    .app-feature p { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.65; }
+    .app-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; scroll-margin-top: 80px; }
+    .app-step-card { padding: 18px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); }
+    .app-step-card h3 { margin: 0 0 4px; font-size: 16px; color: var(--text-1); display: flex; align-items: center; gap: 8px; }
+    .app-step-card h3 span { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(20, 122, 78, .1); color: var(--primary); }
+    .app-step-card ol { margin: 10px 0 0; padding-left: 20px; color: var(--text-2); font-size: 13.5px; line-height: 1.85; }
+    .app-step-card ol b { color: var(--text-1); }
+    .app-step-card .sub { color: var(--text-3); font-size: 12.5px; line-height: 1.6; margin-top: 8px; }
+    .app-native { margin-top: 16px; padding: 18px; border-radius: 18px; border: 1px dashed rgba(20, 122, 78, .35); background: rgba(238, 246, 240, .55); }
+    html[data-theme="dark"] .app-native { background: rgba(20, 35, 27, .5); border-color: rgba(88, 228, 129, .3); }
+    .app-native h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--text-1); }
+    .app-native p { margin: 0; color: var(--text-2); font-size: 13.5px; line-height: 1.75; }
+    .app-native code { padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--text-1); font-family: var(--font-mono); font-size: 12px; }
+    .app-foot-cta { margin-top: 28px; padding: 20px; border-radius: 20px; background: linear-gradient(135deg, #0B6840, #147A4E 55%, #0E7490); color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .app-foot-cta b { display: block; font-size: 18px; margin-bottom: 2px; }
+    .app-foot-cta small { opacity: .88; font-size: 13px; }
+    .app-foot-cta .btn { background: #fff; color: #0B6840; border: 0; min-height: 44px; padding: 0 18px; border-radius: 12px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; }
+    @media (max-width: 980px) { .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 820px) {
+      .app-hero { grid-template-columns: 1fr; }
+      .app-cta { margin-bottom: 4px; }
+      .phone { width: min(220px, 70vw); padding: 8px; }
+      .phone-screen { min-height: 360px; }
+      .app-steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .app-grid { grid-template-columns: 1fr; }
+      .app-hero { padding: 18px 16px; border-radius: 18px; }
+      .app-cta .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="物理动画">
+</head>
+<body>
+  <div class="ambient left" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span><span class="readout"></span><span class="node n1" data-label="A1"></span><span class="node n2" data-label="A2"></span>
+  </div>
+  <div class="ambient right" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span><span class="readout"></span>
+  </div>
+
+  <div data-slot="header"></div>
+
+  <main class="site-main">
+    <div class="container app-page">
+      <section class="app-hero">
+        <div>
+          <span class="eyebrow">APP · 安装到手机</span>
+          <h1>把物理动画实验室<br><em>装进手机</em></h1>
+          <p class="lede">桌面图标、全屏沉浸、打开即用——1000+ 高中物理动画、知识点分类、成绩与排名分析、班主任智慧工作台，像原生 App 一样随身携带。</p>
+          <div class="app-cta">
+            <button class="btn primary" id="appInstallBtn" type="button">安装到主屏幕 / 查看步骤</button>
+            <a class="btn" href="/downloads/wulilab-app-1.0.0.apk" download>⬇ 下载 Android 安装包（APK）</a>
+            <a class="btn" href="/demo">先看动画演示 →</a>
+          </div>
+          <div class="app-pills">
+            <span class="app-pill">免应用商店 · 一键安装</span>
+            <span class="app-pill">已看动画离线回看</span>
+            <span class="app-pill">支持 Android / iPhone / iPad</span>
+            <span class="app-pill">账号与工作区云端同步</span>
+          </div>
+          <div class="app-tip" id="appInstallTip" hidden>
+            当前浏览器没有弹出自动安装窗口：请打开浏览器菜单（⋮ 或分享），选择「<b>安装应用 / 添加到主屏幕</b>」即可完成安装；也可以直接按下方步骤手动添加。
+          </div>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-head">
+              <img src="/icons/icon-192.png" alt="">
+              <div><b>物理动画实验室</b><small>独立窗口 · 全屏学习</small></div>
+            </div>
+            <div class="phone-body">
+              <div class="phone-tile"><i>▶</i>动画演示 · 1000+ 节</div>
+              <div class="phone-tile"><i>▦</i>知识点分类 · 按教材章节</div>
+              <div class="phone-tile"><i>★</i>学习中心 · 收藏与错题</div>
+              <div class="phone-tile"><i>▤</i>班主任工作台 · 成绩与排座位</div>
+            </div>
+            <div class="phone-foot"><span><b></b>动画</span><span><b></b>分类</span><span><b></b>学习</span><span><b></b>我的</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="app-sec">
+        <div class="app-sec-head"><h2>App 里有哪些体验</h2><p>安装后从桌面图标直接进入，不再经过浏览器地址栏</p></div>
+        <div class="app-grid">
+          <article class="app-feature">
+            <div class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></div>
+            <h3>桌面独立图标</h3>
+            <p>安装后生成「物理动画」应用图标，点开即全屏学习，没有浏览器地址栏与多余标签页。</p>
+          </article>
+          <article class="app-feature">
+            <div class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"/></svg></div>
+            <h3>弱网 / 离线回看</h3>
+            <p>已浏览的动画页面与样式脚本自动缓存在本机，网络不稳时也能回看已打开的内容。</p>
+          </article>
+          <article class="app-feature">
+            <div class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9l-4.2 3.8L17 19l-5-3-5 3 1.2-6.2L4 9l5.8-.4z"/></svg></div>
+            <h3>快捷入口直达</h3>
+            <p>长按桌面图标可直达「动画演示 / 知识点分类 / 学习中心 / 班主任工作台」。</p>
+          </article>
+          <article class="app-feature">
+            <div class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
+            <h3>原生文件导出</h3>
+            <p>Android 版内置文件保存桥接：工作台导出的成绩 CSV、座位表、备份 JSON 直接存进手机「下载」目录。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="app-sec">
+        <div class="app-sec-head"><h2>安装步骤</h2><p>无需应用商店，安装只需 10 秒</p></div>
+        <div class="app-steps" id="installSteps">
+          <div class="app-step-card">
+            <h3>Android 手机 / 平板 <span>推荐 Chrome / Edge</span></h3>
+            <ol>
+              <li>用 <b>Chrome</b> 或 <b>Edge</b> 打开本站任意页面；</li>
+              <li>点页面上方「<b>安装到主屏幕</b>」按钮，或浏览器右上角「⋮」菜单；</li>
+              <li>选择「<b>安装应用</b>」/「<b>添加到主屏幕</b>」；</li>
+              <li>确认后桌面出现「物理动画」图标，点开即用。</li>
+            </ol>
+            <p class="sub">国产浏览器（夸克 / 华为 / 小米等）多数支持「添加到桌面」，入口通常在菜单的「工具箱 / 更多」中。</p>
+          </div>
+          <div class="app-step-card">
+            <h3>iPhone / iPad <span>Safari</span></h3>
+            <ol>
+              <li>用 <b>Safari</b> 打开本站；</li>
+              <li>点底部工具栏中间的「<b>分享</b>」按钮（方框带向上箭头）；</li>
+              <li>向下滑动，选择「<b>添加到主屏幕</b>」；</li>
+              <li>点右上角「添加」，主屏幕即出现「物理动画」图标。</li>
+            </ol>
+            <p class="sub">iOS 需通过 Safari 添加；添加到主屏幕后将以全屏独立窗口运行。</p>
+          </div>
+        </div>
+        <div class="app-native">
+          <h3>Android 原生 APK（WebView 增强版 · v1.0.0）</h3>
+          <p>已由 GitHub Actions 自动构建完成：启动页、下拉刷新、返回键导航、文件选择上传、导出文件保存到手机下载目录、离线错误页与断网重试。安装包约 0.6MB，下载后允许「安装未知来源应用」即可安装。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+            <a class="btn sm" href="/downloads/wulilab-app-1.0.0.apk" download style="min-height:42px;padding:0 16px;display:inline-flex;align-items:center;border-radius:10px;text-decoration:none">⬇ 直接下载 Android APK（v1.0.0）</a>
+            <a class="btn line sm" href="https://github.com/likablexiaoz/wulilab-android-app/releases/tag/v1.0.0" target="_blank" rel="noopener" style="min-height:42px;padding:0 16px;display:inline-flex;align-items:center;border-radius:10px;text-decoration:none">GitHub Release 下载页 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="app-foot-cta">
+        <div><b>现在就安装，把 1000+ 物理动画装进口袋</b><small>已安装？从桌面「物理动画」图标打开即可</small></div>
+        <a class="btn" href="/">返回首页</a>
+      </section>
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+  <script src="/js/utils.js?v=utils2"></script>
+  <script src="/js/visitor.js"></script>
+  <script src="/js/layout.js?v=19"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/ambient.js"></script>
+  <script src="/js/pwa.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公告管理 · CMS Admin</title>
+  <link rel="stylesheet" href="/admin/style.css?v=btn2">
+  <link rel="stylesheet" href="/admin/design-system.css?v=ds3">
+  <link rel="stylesheet" href="/admin/admin-premium.css?v=ap3">
+  <link rel="stylesheet" href="/admin/tcloud.css?v=tc2">
+  <link rel="stylesheet" href="/admin/forest-admin.css?v=fa3">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="后台导航">
+      <a class="side-brand" href="/admin">
+        <span class="side-logo" aria-hidden="true">物</span>
+        <span class="side-brand-text"><b>物理动画实验室</b><small>CMS 内容管理</small></span>
+      </a>
+      <nav class="side-nav" id="sideNav" aria-label="后台功能导航">
+      <span class="side-group">内容运营</span>
+      <a href="/admin" class="side-link">内容</a>
+      <a href="/admin/categories.html" class="side-link">分类</a>
+      <a href="/admin/courses" class="side-link">课程</a>
+      <a href="/admin/stats.html" class="side-link">统计</a>
+      <a href="/admin/questions.html" class="side-link">题库</a>
+      <a href="/admin/notices" class="side-link is-active" aria-current="page">公告</a>
+      <a href="/admin/question-demos.html" class="side-link">题目演示</a>
+      <a href="/admin/users.html" class="side-link">用户</a>
+      <span class="side-group">教学与治理</span>
+      <a href="/admin/teaching.html" class="side-link">教学编排</a>
+      <a href="/admin/review.html" class="side-link">内容审核</a>
+      <span class="side-group">站点</span>
+      <a href="/" class="side-link site-link">查看站点</a>
+      </nav>
+      <div class="side-foot">
+        <span class="side-foot-note">内容、数据与用户统一运营中</span>
+      </div>
+    </aside>
+    <div class="side-backdrop" id="sideBackdrop" hidden></div>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="side-toggle" id="sideToggle" type="button" aria-label="打开后台导航" aria-controls="adminSidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="top-crumb"><span>运营后台</span><i aria-hidden="true">/</i><b>公告管理</b></div>
+        </div>
+        <div class="top-actions">
+          <span class="api-badge" id="apiBadge">API 连接中…</span>
+          <a href="/" class="top-link site-link">查看站点 ↗</a>
+        </div>
+      </header>
+
+      <main class="wrap">
+    <section class="stats" id="noticeStats"></section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="filters">
+          <input id="fKeyword" class="search" placeholder="搜索标题、摘要或正文…">
+          <select id="fStatus" class="sel">
+            <option value="published">已发布</option>
+            <option value="draft">草稿</option>
+            <option value="archived">已归档</option>
+            <option value="all">全部状态</option>
+          </select>
+          <select id="fCategory" class="sel">
+            <option value="">全部分类</option>
+            <option value="通知">通知</option>
+            <option value="课程">课程</option>
+            <option value="活动">活动</option>
+            <option value="系统">系统</option>
+          </select>
+          <button class="btn" id="searchBtn">查询</button>
+          <button class="btn ghost" id="clearBtn">重置</button>
+        </div>
+        <button class="btn primary" id="newBtn">+ 新增公告</button>
+      </div>
+
+      <div class="table-wrap" id="tableWrap">
+        <table class="grid">
+          <thead><tr>
+            <th style="width:60px">ID</th><th>标题</th><th>分类</th><th>状态</th>
+            <th style="width:70px">置顶</th><th>发布时间</th><th>更新时间</th><th style="width:180px">操作</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>暂无公告，点击「新增公告」开始。</div>
+      </div>
+
+      <div class="pager">
+        <span id="pageInfo">共 0 条</span>
+        <div class="pager-btns">
+          <button class="btn sm" id="prevBtn">上一页</button>
+          <span id="pageNum">1</span>
+          <button class="btn sm" id="nextBtn">下一页</button>
+        </div>
+      </div>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" hidden>
+    <div class="drawer-head">
+      <h2 id="drawerTitle">新增公告</h2>
+      <button class="close" id="closeDrawer" aria-label="关闭">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="form-row"><label>标题 *</label><input id="fTitle" maxlength="200" placeholder="例如：第 3 章实验课调整通知"></div>
+      <div class="form-row"><label>摘要</label><textarea id="fSummary" rows="2" maxlength="300" placeholder="一句话概要，用于列表展示"></textarea></div>
+      <div class="form-row"><label>正文 *</label><textarea id="fBody" rows="8" placeholder="公告正文…"></textarea></div>
+      <div class="form-row two">
+        <div><label>分类</label><select id="fCategoryEdit" class="sel">
+          <option value="通知">通知</option><option value="课程">课程</option>
+          <option value="活动">活动</option><option value="系统">系统</option>
+        </select></div>
+        <div><label>状态</label><select id="fState" class="sel">
+          <option value="draft">草稿</option><option value="published">已发布</option><option value="archived">已归档</option>
+        </select></div>
+      </div>
+      <div class="form-row two">
+        <div><label>置顶</label><select id="fPinned" class="sel">
+          <option value="0">不置顶</option><option value="1">置顶</option>
+        </select></div>
+        <div><label>作者</label><input id="fAuthor" maxlength="80" placeholder="例如：物理教研组"></div>
+      </div>
+      <div class="form-error" id="formError" hidden></div>
+    </div>
+    <div class="drawer-foot">
+      <button class="btn ghost" id="cancelBtn">取消</button>
+      <button class="btn primary" id="saveBtn">保存</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="detailModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head"><h2>公告详情</h2><button class="close" id="closeDetail" aria-label="关闭">×</button></div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin/utils.js"></script>
+  <script src="/admin/auth-client.js?v=btn3"></script>
+  <script src="/admin/notices-app.js"></script>
+</body>
+</html>

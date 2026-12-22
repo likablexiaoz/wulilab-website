@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhET 仿真库｜物理动画实验室</title>
+  <meta name="description" content="PhET 交互式科学与数学仿真本地库：物理、数学、化学、生物、地球科学，收录 148 个离线可用的仿真。">
+  <meta name="keywords" content="PhET,仿真,物理实验,数学仿真,化学实验,交互仿真">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#147A4E">
+  <link rel="canonical" href="/phet">
+  <link rel="stylesheet" href="/css/tokens.css?wide=5">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css?v=2">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css?gutter=3">
+  <link rel="stylesheet" href="/css/theme.css?v=32">
+  <link rel="stylesheet" href="/css/design-system.css?v=ds10">
+  <link rel="stylesheet" href="/css/bento-lab.css?v=bl2">
+  <link rel="stylesheet" href="/css/phet.css?v=ph5">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="物理动画">
+</head>
+<body>
+  <div class="ambient left" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span><span class="readout"></span>
+  </div>
+  <div class="ambient right" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span><span class="readout"></span>
+  </div>
+
+  <div data-slot="header"></div>
+
+  <main class="site-main">
+    <div class="container">
+      <nav class="crumb" aria-label="面包屑"><ol><li><a href="/index.html">首页</a></li><li><span>PhET 仿真库</span></li></ol></nav>
+
+      <section class="phet-hero">
+        <h2>PHET 交互式仿真库</h2>
+        <p>来自科罗拉多大学博尔德分校 PhET 项目的交互式科学仿真，覆盖物理、数学、化学、生物与地球科学。全部本地托管，可离线运行。</p>
+        <p class="attribution">Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under <a href="https://phet.colorado.edu/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>. 仿真内 PhET 标志保持原样。</p>
+      </section>
+
+      <div class="phet-stats">
+        <div class="phet-stat"><b id="phetTotal">—</b><span>仿真总数</span></div>
+        <div class="phet-stat"><b id="phetZh">—</b><span>简体中文</span></div>
+        <div class="phet-stat"><b id="phetSubjects">—</b><span>学科分类</span></div>
+        <div class="phet-stat"><b>离线</b><span>本地运行</span></div>
+      </div>
+
+      <div class="phet-toolbar">
+        <input type="search" id="phetSearch" placeholder="搜索仿真名称、英文名或关键词…" aria-label="搜索PhET仿真">
+        <div class="phet-chips" id="phetChips" aria-label="学科筛选"></div>
+      </div>
+      <div class="phet-subbar">
+        <span class="phet-sublabel">细分主题</span>
+        <div class="phet-chips" id="phetSubChips" aria-label="细分主题筛选"></div>
+      </div>
+      <div class="phet-result" id="phetResultCount"></div>
+
+      <div class="phet-grid" id="phetGrid"></div>
+    </div>
+  </main>
+
+  <div class="phet-viewer" id="phetViewer" hidden>
+    <div class="phet-viewer-head">
+      <strong id="phetViewerTitle">仿真</strong>
+      <button type="button" id="phetViewerClose">关闭 ✕</button>
+    </div>
+    <iframe id="phetFrame" title="PhET 仿真" allowfullscreen></iframe>
+  </div>
+
+  <div data-slot="footer"></div>
+  <script src="/js/protect.js?v=1"></script>
+  <script src="/js/utils.js?v=utils2"></script>
+  <script src="/js/visitor.js"></script>
+  <script src="/js/layout.js?v=19"></script>
+  <script src="/js/phet-app.js?v=ph2"></script>
+  <script src="/js/pwa.js?v=1" defer></script>
+</body>
+</html>

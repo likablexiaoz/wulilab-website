@@ -1,0 +1,259 @@
+/* ============================================================
+   Demo Frame — 统一演示渲染容器
+   ============================================================ */
+.render-toolbar {
+  display: flex; align-items: center; gap: var(--sp-2);
+  margin-bottom: var(--sp-2); padding: var(--sp-1) var(--sp-2);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  flex-wrap: wrap;
+}
+.mode-badge {
+  padding: 3px 10px; border: 1px solid var(--primary-line); border-radius: 20px;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: var(--fs-12); font-family: var(--font-mono);
+}
+.render-hint { color: var(--text-3); font-size: var(--fs-14); }
+.render-toolbar .btn { margin-left: 0; }
+.render-toolbar .btn:first-of-type { margin-left: auto; }   /* 只推开第一个按钮 */
+
+.demo-note-panel {
+  margin-bottom: var(--sp-2); padding: var(--sp-2);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.demo-note-panel label { display: block; margin-bottom: 6px; color: var(--text-2); font-size: var(--fs-14); }
+.demo-note-panel textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface-2); color: var(--text-1); font-family: var(--font-sans); font-size: var(--fs-14);
+  outline: none; resize: vertical;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.demo-note-panel textarea:focus { border-color: var(--primary); box-shadow: var(--ring); }
+.demo-note-actions { display: flex; gap: var(--sp-1); margin-top: var(--sp-1); }
+.demo-note-status { margin: var(--sp-1) 0 0; color: var(--primary); font-size: var(--fs-12); }
+
+.render-stage {
+  position: relative; width: 100%; aspect-ratio: 16/9;
+  background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow-md);
+}
+.render-stage iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--surface); }
+.render-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--text-3); font-size: var(--fs-14);
+}
+.render-error {
+  margin-top: var(--sp-2); padding: var(--sp-2);
+  border: 1px solid var(--border); border-left: 3px solid var(--text-1);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-2); color: var(--text-1); font-size: var(--fs-14);
+}
+.render-stage.is-fullscreen { position: fixed; inset: 0; z-index: 100; aspect-ratio: auto; border-radius: 0; }
+/* 全屏退出按钮独立挂在 body，层级高于 fixed 全屏层 */
+.fullscreen-exit {
+  position: fixed; top: var(--sp-2); right: var(--sp-2); z-index: 101;
+  padding: 8px 14px; border: 1px solid var(--border); border-radius: 20px;
+  background: var(--surface); color: var(--text-1);
+  font-size: var(--fs-14); font-family: var(--font-sans); cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.fullscreen-exit:hover { color: var(--primary); border-color: var(--primary); }
+
+.content-picker-label { color: var(--text-2); font-size: var(--fs-14); white-space: nowrap; }
+.content-picker {
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: var(--fs-14); font-family: var(--font-sans);
+  background: var(--surface); color: var(--text-1);
+  max-width: 240px; outline: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.content-picker:focus { border-color: var(--primary); box-shadow: var(--ring); }
+
+/* ============================================================
+   移动端适配：非全屏观看动画 + 工具栏 / 讲解面板按钮布局
+   （仅 demo.html 引入本文件；选择器加权以覆盖后加载的 design-system / theme）
+   ============================================================ */
+@media (max-width: 767px) {
+  /* 去掉版心叠加的左右留白：动画与面板各多获得约 32px 可用宽度 */
+  body .site-main > .container {
+    width: 100%;
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+
+  /* 标题与摘要收紧，让动画更早进入首屏 */
+  body .page-head { margin: 12px 0 14px; }
+  body .page-head h1 { font-size: clamp(21px, 6.2vw, 27px); line-height: 1.3; }
+  body .page-head .lede { margin-top: 8px; font-size: 15px; line-height: 1.68; }
+
+  /* ---------- 演示工具栏：选择器整行 + 操作按钮三列等宽 ---------- */
+  body .render-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+  }
+  body .render-toolbar .content-picker-label {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--text-3);
+    white-space: normal;
+  }
+  body .render-toolbar .mode-badge {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    max-width: 100%;
+    margin: 0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body .render-toolbar .render-hint { display: none; }
+  body .render-toolbar .content-picker {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: 44px;
+    padding: 0 38px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: var(--surface-2);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235F7769' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    background-size: 12px 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    color: var(--text-1);
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-theme="dark"] body .render-toolbar .content-picker {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23A9C4B6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  body .render-toolbar .btn,
+  body .render-toolbar .btn.sm {
+    grid-column: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    margin: 0;
+    padding: 0 6px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--text-1);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  body .render-toolbar .btn:hover,
+  body .render-toolbar .btn:active {
+    border-color: var(--primary-line);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  body .render-toolbar .btn[hidden] { display: none; }
+  body .render-toolbar #shareBtn { grid-column: span 2; }
+
+  /* ---------- 动画舞台：非全屏时也给出足够的纵向可视高度 ---------- */
+  body .render-stage:not(.is-fullscreen) {
+    aspect-ratio: auto;
+    height: clamp(320px, 58vh, 540px);
+    height: clamp(320px, 58svh, 540px); /* 小视口单位：地址栏收放不改变高度，避免动画重复重载 */
+    border-radius: 16px;
+  }
+  body .render-stage.is-fullscreen {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  body .render-stage iframe { background: var(--surface); }
+
+  /* ---------- 讲解面板：上下节按钮等宽两列、统一步骤卡片 ---------- */
+  body .teach-panel {
+    gap: 12px;
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 16px;
+  }
+  body .teach-panel .teach-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+  }
+  body .teach-nav-btn {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    min-height: 46px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.45;
+    text-align: left;
+  }
+  body .teach-nav-btn:last-child { text-align: right; }
+  body .teach-panel .teach-meta {
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  body .teach-panel .teach-title { margin: 4px 0 0; font-size: 16px; }
+  body .teach-panel .teach-steps { gap: 8px; }
+  body .teach-panel .teach-step {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  body .teach-panel .teach-step-no { width: 26px; height: 26px; font-size: 11px; }
+  body .teach-panel .teach-step-title { flex-wrap: wrap; gap: 2px 8px; font-size: 14px; line-height: 1.4; }
+  body .teach-panel .teach-step-body p { margin: 4px 0 2px; font-size: 13.5px; line-height: 1.65; }
+  body .teach-panel .teach-step-body small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.6; }
+  body .teach-panel .teach-step-body em { display: inline-block; margin-left: 0; margin-top: 4px; font-size: 11px; }
+  body .teach-panel .teach-kp { padding: 5px 10px; min-height: 0; font-size: 12px; border-radius: 10px; line-height: 1.4; }
+  body .teach-panel .teach-foot { font-size: 11.5px; line-height: 1.55; }
+
+  /* 返回顶部按钮在窄屏下略缩小，减少对讲解文字的遮挡 */
+  body .back-to-top { right: 10px; bottom: 10px; width: 34px; height: 34px; opacity: .94; }
+}
+
+/* 横屏手机：按可用高度取值，避免舞台被裁出屏幕 */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+  body .render-stage:not(.is-fullscreen) {
+    height: clamp(220px, 72vh, 360px);
+    height: clamp(220px, 72svh, 360px);
+  }
+}

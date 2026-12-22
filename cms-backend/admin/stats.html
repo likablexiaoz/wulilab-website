@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据统计 · CMS Admin</title>
+  <link rel="stylesheet" href="/admin/style.css?v=btn2">
+  <link rel="stylesheet" href="/admin/design-system.css?v=ds3">
+  <link rel="stylesheet" href="/admin/admin-premium.css?v=ap3">
+  <link rel="stylesheet" href="/admin/tcloud.css?v=tc2">
+  <link rel="stylesheet" href="/admin/forest-admin.css?v=fa3">
+  <link rel="stylesheet" href="/admin/stats.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="后台导航">
+      <a class="side-brand" href="/admin">
+        <span class="side-logo" aria-hidden="true">物</span>
+        <span class="side-brand-text"><b>物理动画实验室</b><small>CMS 内容管理</small></span>
+      </a>
+      <nav class="side-nav" id="sideNav" aria-label="后台功能导航">
+      <span class="side-group">内容运营</span>
+      <a href="/admin" class="side-link">内容</a>
+      <a href="/admin/categories.html" class="side-link">分类</a>
+      <a href="/admin/courses" class="side-link">课程</a>
+      <a href="/admin/stats.html" class="side-link is-active" aria-current="page">统计</a>
+      <a href="/admin/questions.html" class="side-link">题库</a>
+      <a href="/admin/notices" class="side-link">公告</a>
+      <a href="/admin/question-demos.html" class="side-link">题目演示</a>
+      <a href="/admin/users.html" class="side-link">用户</a>
+      <span class="side-group">教学与治理</span>
+      <a href="/admin/teaching.html" class="side-link">教学编排</a>
+      <a href="/admin/review.html" class="side-link">内容审核</a>
+      <span class="side-group">站点</span>
+      <a href="/" class="side-link site-link">查看站点</a>
+      </nav>
+      <div class="side-foot">
+        <span class="side-foot-note">内容、数据与用户统一运营中</span>
+      </div>
+    </aside>
+    <div class="side-backdrop" id="sideBackdrop" hidden></div>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="side-toggle" id="sideToggle" type="button" aria-label="打开后台导航" aria-controls="adminSidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="top-crumb"><span>运营后台</span><i aria-hidden="true">/</i><b>数据统计</b></div>
+        </div>
+        <div class="top-actions">
+          <span class="api-badge" id="apiBadge">API 连接中…</span>
+          <a href="/" class="top-link site-link">查看站点 ↗</a>
+        </div>
+      </header>
+
+      <main class="wrap">
+    <div class="stats-head">
+      <div><h2 class="section-title">数据统计</h2><p class="muted" id="genTime">加载中…</p></div>
+      <button class="btn sm primary" id="indexnowBtn">推送必应 IndexNow</button>
+      <button class="btn sm" id="refreshBtn">刷新数据</button>
+    </div>
+
+    <div class="dash-state" id="dashState" hidden></div>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+    <section class="kpi-grid" id="teachingKpis" style="margin-top:12px"></section>
+
+    <section class="stat-cols">
+      <div class="card">
+        <div class="card-head"><h3>近 7 天活动趋势</h3><span class="hint">收藏 / 笔记 / 作答 / 内容</span></div>
+        <div class="card-body">
+          <div class="legend-row">
+            <span><i style="background:#147A4E"></i>收藏</span>
+            <span><i style="background:#0E7490"></i>笔记</span>
+            <span><i style="background:#B45309"></i>作答</span>
+            <span><i style="background:#6D28D9"></i>内容</span>
+          </div>
+          <div id="trendChart" class="trend-chart"></div>
+          <div id="trendAxis" class="trend-axis"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>内容分类分布</h3></div>
+        <div class="card-body" id="categoryDist"></div>
+      </div>
+    </section>
+
+    <section class="stat-cols" style="margin-top:18px">
+      <div class="card">
+        <div class="card-head"><h3>热门内容</h3><span class="hint">按综合互动数排序</span></div>
+        <div class="card-body" style="padding:0">
+          <table class="grid">
+            <thead><tr><th>内容</th><th>进度</th><th>收藏</th><th>笔记</th><th>作答</th><th>互动</th></tr></thead>
+            <tbody id="popularRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>最近活动</h3></div>
+        <div class="card-body"><div class="activity-list" id="activityList"></div></div>
+      </div>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin/utils.js"></script>
+  <script src="/admin/auth-client.js?v=btn3"></script>
+  <script src="/admin/stats-app.js?v=bing1"></script>
+</body>
+</html>

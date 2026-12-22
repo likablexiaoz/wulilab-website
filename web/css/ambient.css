@@ -1,0 +1,222 @@
+/* ============================================================
+   Ambient — 两侧留白区的星场、轨道与仪器读数
+   装饰不承载信息、不拦截交互，宽屏才显示。
+   ============================================================ */
+
+.site-main { position: relative; z-index: 2; }
+
+:root {
+  --star-opacity: .55;
+  --star-duration-1: 6s;
+  --star-duration-2: 8s;
+  --star-duration-3: 10s;
+  --orbit-duration-1: 26s;
+  --orbit-duration-2: 18s;
+  --node-duration: 14s;
+}
+
+.ambient {
+  position: fixed;
+  top: 8%;
+  bottom: 8%;
+  width: 168px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  animation: ambient-in 900ms var(--ease) forwards;
+}
+.ambient.left  { left: 0; }
+.ambient.right { right: 0; }
+
+@keyframes ambient-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* 细刻度轴：只保留一条极淡的仪器基线 */
+.ambient::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0; bottom: 0; width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--border) 0 1px,
+    transparent 1px 32px,
+    var(--border) 32px 33px,
+    transparent 33px 128px
+  );
+  opacity: .32;
+}
+
+/* 上下渐隐，避免星场被硬截断 */
+.ambient::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    var(--bg) 0, transparent 10%, transparent 90%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+/* 星场：三层不同密度与节奏，缓慢闪烁 */
+.starfield {
+  position: absolute; inset: -6% -10%;
+  background-repeat: no-repeat;
+  opacity: var(--star-opacity);
+}
+.sf-1 {
+  background-image:
+    radial-gradient(circle at 14% 8%,  rgba(88, 228, 129,.85) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 62% 13%, rgba(94,234,212,.8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 34% 24%, rgba(244,248,245,.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 82% 31%, rgba(251,191,36,.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 20% 42%, rgba(88, 228, 129,.75) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 48%, rgba(94,234,212,.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 46% 58%, rgba(244,248,245,.65) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 88% 66%, rgba(88, 228, 129,.8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 12% 76%, rgba(251,191,36,.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 58% 84%, rgba(94,234,212,.75) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 32% 92%, rgba(244,248,245,.6) 0 1px, transparent 1.6px);
+  animation: star-twinkle var(--star-duration-1) ease-in-out infinite alternate;
+}
+.sf-2 {
+  background-image:
+    radial-gradient(circle at 78% 5%,  rgba(88, 228, 129,.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 26% 18%, rgba(94,234,212,.65) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 90% 38%, rgba(244,248,245,.6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 8% 54%,  rgba(251,191,36,.65) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 74% 72%, rgba(88, 228, 129,.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 42% 88%, rgba(94,234,212,.65) 0 1px, transparent 1.6px);
+  animation: star-twinkle var(--star-duration-2) ease-in-out -2s infinite alternate-reverse;
+}
+.sf-3 {
+  background-image:
+    radial-gradient(circle at 48% 4%,  rgba(244,248,245,.5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 92% 22%, rgba(88, 228, 129,.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 6% 36%,  rgba(94,234,212,.5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 64% 54%, rgba(251,191,36,.5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 28% 68%, rgba(244,248,245,.5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 84% 94%, rgba(88, 228, 129,.55) 0 1px, transparent 1.6px);
+  animation: star-twinkle var(--star-duration-3) ease-in-out -4s infinite alternate;
+}
+@keyframes star-twinkle {
+  from { opacity: .28; transform: scale(.99); }
+  to   { opacity: .78; transform: scale(1.01); }
+}
+
+/* 轨道环：缓慢旋转，卫星点沿环运行 */
+.orbit {
+  position: absolute;
+  left: 50%; width: 128px; height: 128px;
+  border: 1px solid rgba(94,234,212,.15);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  animation: orbit-spin var(--orbit-duration-1) linear infinite;
+}
+.orbit::after {
+  content: "";
+  position: absolute; top: -3px; left: 50%;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--primary); box-shadow: 0 0 12px var(--primary);
+}
+.orbit-1 { top: 38%; }
+.orbit-2 {
+  top: 72%; width: 92px; height: 92px;
+  border-color: rgba(251,191,36,.13);
+  animation-duration: var(--orbit-duration-2); animation-direction: reverse;
+}
+.orbit-2::after { background: var(--c-orange); box-shadow: 0 0 12px var(--c-orange); }
+@keyframes orbit-spin { to { transform: translate(-50%, -50%) rotate(342deg); } }
+
+/* 等宽读数：仪器风格小字，轻微呼吸 */
+.ambient .readout {
+  position: absolute;
+  left: 50%;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: .04em;
+  color: var(--primary);
+  opacity: .5;
+  animation: readout-pulse 7s ease-in-out infinite alternate;
+}
+.ambient.right .readout { left: auto; right: 50%; }
+.ambient .readout:nth-of-type(1) { top: 18%; }
+.ambient .readout:nth-of-type(2) { top: 52%; }
+.ambient .readout:nth-of-type(3) { top: 82%; }
+@keyframes readout-pulse { from { opacity: .28; } to { opacity: .62; } }
+
+/* 节点：微光圆点 + 环绕小轨道 */
+.ambient .node {
+  position: absolute;
+  left: 50%;
+  width: 5px; height: 5px; margin-left: -2px;
+  border: 1px solid var(--primary);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 10px rgba(88, 228, 129,.35);
+  opacity: .75;
+}
+.ambient .node::before {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 68px; height: 68px; margin: -34px 0 0 -34px;
+  border: 1px solid rgba(88, 228, 129,.16);
+  border-radius: 50%;
+  animation: node-orbit var(--node-duration) linear infinite;
+}
+.ambient .node::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 10px; top: -5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+  color: var(--primary);
+  opacity: .55;
+  white-space: nowrap;
+}
+.ambient.right .node::after { left: auto; right: 10px; }
+.ambient .node.n1 { top: 28%; }
+.ambient .node.n2 { top: 64%; }
+@keyframes node-orbit {
+  from { transform: rotate(0deg) scaleY(.42); }
+  to   { transform: rotate(360deg) scaleY(.42); }
+}
+
+/* 密度档位：0 关闭 / 1 简约 / 2 标准 / 3 密集 */
+html[data-star-density="0"] .ambient .starfield,
+html[data-star-density="0"] .ambient .orbit,
+html[data-star-density="0"] .ambient .node::before { display: none; }
+html[data-star-density="1"] .ambient .sf-2,
+html[data-star-density="1"] .ambient .sf-3 { display: none; }
+html[data-star-density="3"] .ambient .starfield { opacity: calc(var(--star-opacity) * 1.35); }
+html[data-star-density="3"] .ambient .orbit { opacity: 1; }
+
+/* 星际控制面板 */
+.ambient-control { position: fixed; left: var(--sp-2); bottom: var(--sp-2); z-index: 82; font-size: var(--fs-12); }
+.ambient-toggle {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 14px; border: 1px solid var(--primary-line); border-radius: 20px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px);
+  color: var(--primary); cursor: pointer; box-shadow: var(--shadow-sm);
+}
+.ambient-toggle:hover { background: var(--primary-soft); }
+.ambient-panel {
+  width: 260px; margin-bottom: 8px; padding: var(--sp-2);
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); box-shadow: var(--shadow-lg);
+}
+.ambient-panel[hidden] { display: none; }
+.ambient-panel h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); }
+.ambient-row { display: grid; gap: 4px; margin-top: var(--sp-1); }
+.ambient-row label { display: flex; justify-content: space-between; color: var(--text-2); font-size: var(--fs-12); }
+.ambient-row label b { color: var(--primary); font-family: var(--font-mono); font-weight: 600; }
+.ambient-row input[type="range"] { width: 100%; accent-color: var(--primary); }
+.ambient-actions { display: flex; gap: var(--sp-1); margin-top: var(--sp-2); }
+.ambient-actions .btn { flex: 1; }
+
+@media (max-width: 1200px) { .ambient { display: none; } .ambient-control { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient, .starfield, .orbit, .ambient .node::before, .ambient .readout {
+    animation: none !important;
+  }
+}

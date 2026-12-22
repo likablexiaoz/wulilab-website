@@ -1,0 +1,52 @@
+{
+  "id": "/?source=pwa",
+  "name": "物理动画实验室 · 高中物理动画演示",
+  "short_name": "物理动画",
+  "description": "1000+ 高中物理动画演示，参数实时可调、分步讲解、知识点分类与成绩排名分析，班主任智慧工作台。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F4FAF6",
+  "theme_color": "#147A4E",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "全部动画演示",
+      "short_name": "动画演示",
+      "description": "按教材章节浏览全部物理动画",
+      "url": "/demo",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "知识点分类",
+      "short_name": "知识点",
+      "description": "按教材册次与章节查找知识点",
+      "url": "/category",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "学习中心",
+      "short_name": "学习",
+      "description": "收藏、错题、学习进度与练习",
+      "url": "/learn",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "班主任工作台",
+      "short_name": "工作台",
+      "description": "成绩排名分析、排座位与班级台账",
+      "url": "/headteacher",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

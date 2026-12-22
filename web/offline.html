@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#147A4E">
+<title>网络暂时不可用 · 物理动画实验室</title>
+<style>
+  :root { --bg:#F4FAF6; --card:#FFFFFF; --tx:#023C2D; --tx2:#3B564A; --tx3:#5F7769; --line:#D3E5D8; --primary:#147A4E; --line2:#EEF6F0; }
+  html[data-theme="dark"] { --bg:#0b1510; --card:#142019; --tx:#E8F3EC; --tx2:#BCD2C4; --tx3:#8DA797; --line:#263B30; --primary:#58E481; --line2:#1A2B22; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+    background:
+      radial-gradient(620px 420px at 12% 0%, rgba(185, 238, 154, .45), transparent 62%),
+      radial-gradient(560px 420px at 92% 12%, rgba(94, 234, 212, .22), transparent 62%),
+      var(--bg);
+    color: var(--tx); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.7;
+  }
+  html[data-theme="dark"] body {
+    background:
+      radial-gradient(620px 420px at 12% 0%, rgba(40, 120, 80, .22), transparent 62%),
+      radial-gradient(560px 420px at 92% 12%, rgba(20, 100, 90, .2), transparent 62%),
+      var(--bg);
+  }
+  .card {
+    width: min(440px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    padding: 30px 26px 26px; text-align: center; box-shadow: 0 20px 56px rgba(2, 60, 45, .14);
+  }
+  .logo { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 10px 24px rgba(20, 122, 78, .25); margin-bottom: 16px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+    background: rgba(217, 119, 6, .12); color: #B45309; font-size: 12px; font-weight: 650; letter-spacing: .02em;
+  }
+  html[data-theme="dark"] .badge { color: #FCD34D; background: rgba(251, 191, 36, .14); }
+  h1 { margin: 12px 0 6px; font-size: 22px; line-height: 1.35; }
+  p { margin: 0 auto; max-width: 320px; color: var(--tx2); font-size: 14px; }
+  .actions { display: grid; gap: 10px; margin-top: 22px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px;
+    border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--tx);
+    font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; font-family: inherit;
+  }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(20, 122, 78, .22); }
+  html[data-theme="dark"] .btn.primary { color: #062014; }
+  .tips { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--line2); color: var(--tx3); font-size: 12.5px; text-align: left; }
+  .tips b { color: var(--tx2); }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; margin-top: 14px; font-size: 12.5px; }
+  .links a { color: var(--primary); text-decoration: none; }
+</style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="物理动画">
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="/icons/icon-192.png" alt="物理动画实验室" width="84" height="84">
+    <span class="badge">离线模式 · 网络不可用</span>
+    <h1>暂时连不上服务器</h1>
+    <p>可能是网络信号不稳定或服务器正在维护。已为你保留本机可用的内容，恢复网络后即可继续使用。</p>
+    <div class="actions">
+      <button class="btn primary" id="retryBtn" type="button">重新加载</button>
+      <a class="btn" href="/">返回首页</a>
+    </div>
+    <div class="tips">
+      <b>小提示：</b>已浏览过的动画页面、样式和脚本已缓存在本机，恢复网络后会自动更新；登录状态与成绩、工作台等数据需要联网后同步。
+    </div>
+    <div class="links">
+      <a href="/demo">动画演示</a><a href="/category">知识点分类</a><a href="/learn">学习中心</a><a href="/app">安装 App</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('site-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+      var btn = document.getElementById('retryBtn');
+      if (btn) btn.addEventListener('click', function () { location.reload(); });
+      window.addEventListener('online', function () { location.reload(); });
+    })();
+  </script>
+  <script src="/js/pwa.js?v=1" defer></script>
+</body>
+</html>

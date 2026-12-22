@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教学编排 · CMS Admin</title>
+  <link rel="stylesheet" href="/admin/style.css?v=btn2">
+  <link rel="stylesheet" href="/admin/design-system.css?v=ds3">
+  <link rel="stylesheet" href="/admin/admin-premium.css?v=ap3">
+  <link rel="stylesheet" href="/admin/tcloud.css?v=tc2">
+  <link rel="stylesheet" href="/admin/forest-admin.css?v=fa3">
+  <link rel="stylesheet" href="/admin/course-admin.css">
+</head>
+<body class="admin-teaching">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="后台导航">
+      <a class="side-brand" href="/admin">
+        <span class="side-logo" aria-hidden="true">物</span>
+        <span class="side-brand-text"><b>物理动画实验室</b><small>CMS 内容管理</small></span>
+      </a>
+      <nav class="side-nav" id="sideNav" aria-label="后台功能导航">
+      <span class="side-group">内容运营</span>
+      <a href="/admin" class="side-link">内容</a>
+      <a href="/admin/categories.html" class="side-link">分类</a>
+      <a href="/admin/courses" class="side-link">课程</a>
+      <a href="/admin/stats.html" class="side-link">统计</a>
+      <a href="/admin/questions.html" class="side-link">题库</a>
+      <a href="/admin/notices" class="side-link">公告</a>
+      <a href="/admin/question-demos.html" class="side-link">题目演示</a>
+      <a href="/admin/users.html" class="side-link">用户</a>
+      <span class="side-group">教学与治理</span>
+      <a href="/admin/teaching.html" class="side-link is-active" aria-current="page">教学编排</a>
+      <a href="/admin/review.html" class="side-link">内容审核</a>
+      <span class="side-group">站点</span>
+      <a href="/" class="side-link site-link">查看站点</a>
+      </nav>
+      <div class="side-foot">
+        <span class="side-foot-note">内容、数据与用户统一运营中</span>
+      </div>
+    </aside>
+    <div class="side-backdrop" id="sideBackdrop" hidden></div>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="side-toggle" id="sideToggle" type="button" aria-label="打开后台导航" aria-controls="adminSidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="top-crumb"><span>运营后台</span><i aria-hidden="true">/</i><b>教学编排</b></div>
+        </div>
+        <div class="top-actions">
+          <span class="api-badge" id="apiBadge">API 连接中…</span>
+          <a href="/" class="top-link site-link">查看站点 ↗</a>
+        </div>
+      </header>
+
+      <main class="wrap">
+    <section class="card">
+      <div class="toolbar"><h2 style="margin:0">分步讲解编排</h2><span style="font-size:14px;color:var(--ink2)">预测 → 观察 → 解释 → 验证 → 迁移</span></div>
+      <div class="form-row"><label>演示内容</label><select id="stepContent" class="sel"></select></div>
+      <div id="stepRows" class="stack"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="addStep">+ 添加步骤</button> <button class="btn sm primary" id="saveSteps">保存讲解</button></div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>变式训练</h2>
+      <div class="form-row"><label>关联演示</label><select id="varContent" class="sel"></select></div>
+      <div class="form-row"><label>关联题目 ID（可选）</label><input id="varQuestion" type="number" placeholder="留空表示关联演示"></div>
+      <div class="form-row"><label>题干</label><textarea id="varStem" rows="3"></textarea></div>
+      <div class="form-row"><label>答案要点</label><textarea id="varAnswer" rows="2"></textarea></div>
+      <div class="form-row"><label>考查目标</label><input id="varTarget"></div>
+      <div class="form-row"><label>难度</label><select id="varDifficulty" class="sel"><option value="easy">基础</option><option value="medium" selected>进阶</option><option value="hard">挑战</option></select></div>
+      <div id="varList" class="stack" style="margin-top:12px"></div>
+      <div style="margin-top:12px"><button class="btn primary" id="saveVar">保存变式</button></div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>题目演示编排器</h2>
+      <p style="color:var(--ink2)">输入题目拆解要素，生成五步讲解与三道变式训练草稿，可直接保存到上面的演示。</p>
+      <div class="form-row"><label>题目 / 模型标题</label><input id="planTitle" placeholder="例如：轻杆两端小球倾倒"></div>
+      <div class="form-row"><label>已知条件</label><textarea id="planConditions" rows="2" placeholder="写出对象、约束与边界条件"></textarea></div>
+      <div class="form-row"><label>所求与核心规律</label><textarea id="planLaw" rows="2" placeholder="例如：质心运动定理、机械能守恒"></textarea></div>
+      <div class="form-row"><label>常见错解路径</label><input id="planWrong" placeholder="例如：把杆端速度当作质心速度"></div>
+      <div style="margin-top:12px"><button class="btn" id="genPlan">生成编排草稿</button> <button class="btn primary" id="savePlan">保存到所选演示</button></div>
+      <pre id="planPreview" class="plan-preview" hidden></pre>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin/utils.js"></script>
+  <script src="/admin/auth-client.js?v=btn3"></script>
+  <script src="/admin/teaching-app.js?v=t1"></script>
+</body>
+</html>

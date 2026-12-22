@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>演示编排器｜把物理题变成交互演示方案 - 物理动画实验室</title>
+  <meta name="description" content="输入一道物理题的核心信息，按预测—观察—解释—验证—迁移生成结构化演示方案、分步讲解与变式训练。">
+  <meta name="keywords" content="物理演示编排,交互演示方案,分步讲解,变式训练,物理动画实验室">
+  <meta name="theme-color" content="#147A4E">
+  <link rel="canonical" href="/curate">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="物理动画实验室 · 1000+ 在线动画">
+  <meta property="og:title" content="物理演示编排器">
+  <meta property="og:description" content="把题目拆解为场景、参数、讲解步骤与变式训练。">
+  <meta property="og:url" content="/curate">
+  <meta property="og:image" content="/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="物理演示编排器">
+  <meta name="twitter:description" content="把题目拆解为场景、参数、讲解步骤与变式训练。">
+  <meta name="twitter:image" content="/images/og-cover.png">
+  <link rel="stylesheet" href="/css/tokens.css?wide=5">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css?v=2">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/curate.css">
+  <link rel="stylesheet" href="/css/responsive.css?gutter=3">
+  <link rel="stylesheet" href="/css/ambient.css?stars=3">
+  <link rel="stylesheet" href="/css/theme.css?v=32">
+  <link rel="stylesheet" href="/css/design-system.css?v=ds10">
+  <link rel="stylesheet" href="/css/bento-lab.css?v=bl2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="物理动画">
+</head>
+<body>
+  <div class="ambient left" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span><span class="readout"></span>
+    <span class="node n1" data-label="A1"></span><span class="node n2" data-label="A2"></span>
+  </div>
+  <div class="ambient right" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span><span class="readout"></span>
+  </div>
+
+  <div data-slot="header"></div>
+
+  <main class="site-main">
+    <div class="container">
+      <nav class="crumb" aria-label="面包屑"><ol><li><a href="/index.html">首页</a></li><li><span>演示编排器</span></li></ol></nav>
+
+      <div class="page-head curate-head">
+        <span class="eyebrow">DEMO CURATOR · 演示编排器</span>
+        <h1>把物理题编排成交互演示</h1>
+        <p class="lede">填写题目核心信息，生成场景清单、五段讲解、变式训练与验收标准。方案可直接交给开发者实现。</p>
+      </div>
+
+      <div class="curate-workbench">
+        <section class="curate-form-panel">
+          <div class="curate-panel-head">
+            <span class="curate-step">01</span>
+            <div><h2>题目拆解</h2><p>只填真正影响演示设计的信息</p></div>
+          </div>
+          <form id="curateForm" novalidate>
+            <label class="field">
+              <span>演示标题 <em>*</em></span>
+              <input id="curTitle" type="text" placeholder="如：2025 期中 T10｜轻杆两端小球倾倒的内力判断" required>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>学科/模块</span>
+                <select id="curSubject">
+                  <option>力学</option><option>电磁学</option><option>热学</option><option>光学</option><option>近代物理</option><option>综合</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>难度</span>
+                <select id="curDifficulty">
+                  <option>基础</option><option selected>提高</option><option>压轴</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>知识点（用逗号分隔） <em>*</em></span>
+              <input id="curPoints" type="text" placeholder="如：质心运动, 内力做功, 系统守恒" required>
+            </label>
+            <label class="field">
+              <span>物理模型</span>
+              <input id="curModel" type="text" placeholder="如：两球轻杆系统 + 质心平动">
+            </label>
+            <label class="field">
+              <span>推荐演示形式</span>
+              <select id="curMode">
+                <option value="config">参数滑块</option>
+                <option value="html">过程动画</option>
+                <option value="package">状态对比包</option>
+                <option value="geogebra">GeoGebra 拖拽</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>主要易错点</span>
+              <textarea id="curPitfall" rows="3" placeholder="如：把杆的弹力当作恒力，忽略质心只受外力"></textarea>
+            </label>
+            <label class="field">
+              <span>可见证据</span>
+              <textarea id="curEvidence" rows="3" placeholder="如：质心轨迹保持竖直、两端速度方向相反"></textarea>
+            </label>
+            <div class="curate-actions">
+              <button class="btn btn-primary" id="curGenerate" type="submit">生成演示方案</button>
+              <button class="btn" id="curSample" type="button">填入示例</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="curate-result-panel">
+          <div class="curate-panel-head">
+            <span class="curate-step is-alt">02</span>
+            <div><h2>方案输出</h2><p>结构化结果与可阅读方案同步生成</p></div>
+          </div>
+          <div class="curate-tabs" role="tablist">
+            <button class="is-active" data-tab="preview" type="button">可读方案</button>
+            <button data-tab="json" type="button">JSON 计划</button>
+            <button data-tab="markdown" type="button">Markdown</button>
+          </div>
+          <div class="curate-output" id="curOutput" tabindex="0">
+            <div class="curate-placeholder" id="curPlaceholder">
+              <div class="curate-placeholder-mark">✦</div>
+              <h3>等待生成</h3>
+              <p>填写左侧信息后点击「生成演示方案」，这里会显示五段讲解、场景清单和变式训练。</p>
+            </div>
+            <div id="curPreview" hidden></div>
+            <pre id="curJson" hidden></pre>
+            <pre id="curMarkdown" hidden></pre>
+          </div>
+          <div class="curate-actions curate-download">
+            <button class="btn sm" id="curCopy" type="button" data-toast="已复制当前内容">复制当前内容</button>
+            <button class="btn sm" id="curDownloadJson" type="button" data-toast="JSON 已开始下载">下载 JSON</button>
+            <button class="btn sm" id="curDownloadMd" type="button" data-toast="Markdown 已开始下载">下载 Markdown</button>
+          </div>
+          <p class="curate-status" id="curStatus" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+  <script src="/js/utils.js?v=utils2"></script>
+  <script src="/js/visitor.js"></script>
+  <script src="/js/layout.js?v=19"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/ambient.js"></script>
+  <script src="/js/seo.js?v=seo4"></script>
+  <script src="/js/curate-app.js"></script>
+  <script src="/js/pwa.js?v=1" defer></script>
+</body>
+</html>

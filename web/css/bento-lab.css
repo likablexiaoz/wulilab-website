@@ -1,0 +1,132 @@
+/* ============================================================
+   Bento Lab — 前台「教师实验室」深色 Bento 风格皮肤
+   设计依据：ui-ux-pro-max 引擎
+     风格：Bento Grid + Data/Dashboard（SaaS/B2B 匹配）
+     调色板：Vivid Complementary #2  → primary #58E481 / accent #0DF250 / bg #121C15
+     字体：Inter（引擎推荐）+ 中文系统栈
+   深色为深墨绿 + 荧光青绿；亮色由 theme.css / phet.css 统一切换为森林绿浅底。
+   ============================================================ */
+:root {
+  --bento-primary: #58E481;
+  --bento-accent: #0DF250;
+  --bento-bg: #0a120e;
+  --bento-surface: #101c16;
+  --bento-surface-2: #15251c;
+  --bento-line: #1e3327;
+  --bento-ink: #ECF7EF;
+  --bento-muted: #9AB3A3;
+}
+
+/* 主色切换到荧光青绿（深色主题） */
+html:not([data-theme="light"]) {
+  --primary: var(--bento-primary);
+  --accent: var(--bento-accent);
+  --bg: var(--bento-bg);
+  --surface: var(--bento-surface);
+  --surface-2: var(--bento-surface-2);
+  --text-1: var(--bento-ink);
+  --text-2: #C7DACD;
+  --text-3: var(--bento-muted);
+  --border: var(--bento-line);
+  --primary-soft: rgba(88, 228, 129, .12);
+  --primary-line: rgba(88, 228, 129, .36);
+  --accent-soft: rgba(13, 242, 80, .10);
+  --ring: 0 0 0 3px rgba(88, 228, 129, .28);
+}
+
+/* Hero：Bento 大卡 + 荧光青绿微光边 */
+html:not([data-theme="light"]) .hero-feature {
+  border: 1px solid var(--bento-line);
+  border-radius: 20px;
+  background:
+    radial-gradient(620px 300px at 88% 12%, rgba(13,242,80,.10), transparent 60%),
+    radial-gradient(520px 260px at 8% 92%, rgba(88,228,129,.07), transparent 60%),
+    var(--bento-surface);
+  box-shadow: 0 18px 50px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.03);
+}
+html:not([data-theme="light"]) .hero-feature .eyebrow { color: var(--bento-accent); letter-spacing: .14em; }
+html:not([data-theme="light"]) .hero-feature h1 em,
+html:not([data-theme="light"]) .hero-feature h1 strong { color: var(--bento-primary); }
+
+/* 主按钮：荧光青绿实心，深色字 */
+html:not([data-theme="light"]) .btn-primary,
+html:not([data-theme="light"]) .hero-feature .btn.primary {
+  background: linear-gradient(135deg, var(--bento-primary), var(--bento-accent));
+  border-color: var(--bento-primary);
+  color: #06210f;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(13,242,80,.22);
+}
+html:not([data-theme="light"]) .btn-primary:hover,
+html:not([data-theme="light"]) .hero-feature .btn.primary:hover {
+  background: linear-gradient(135deg, #7cf09a, #4dff85);
+  color: #06210f;
+}
+
+/* 胶囊标签 / 快捷筛选：更精致的微光描边 */
+html:not([data-theme="light"]) .quick-filters .chip,
+html:not([data-theme="light"]) .chip {
+  border: 1px solid var(--bento-line);
+  border-radius: 999px;
+  background: var(--bento-surface-2);
+  color: var(--text-2);
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+html:not([data-theme="light"]) .quick-filters .chip:hover,
+html:not([data-theme="light"]) .chip:hover { border-color: var(--bento-primary); color: var(--bento-primary); }
+html:not([data-theme="light"]) .quick-filters .chip.is-active,
+html:not([data-theme="light"]) .chip.is-active {
+  border-color: var(--bento-primary);
+  background: var(--primary-soft);
+  color: var(--bento-primary);
+  font-weight: 600;
+}
+
+/* Bento 卡片网格：统一圆角、细描边、顶部微光 */
+html:not([data-theme="light"]) .block .card,
+html:not([data-theme="light"]) .grid .card,
+html:not([data-theme="light"]) .demo-card,
+html:not([data-theme="light"]) .course-card,
+html:not([data-theme="light"]) .topic-card {
+  background: var(--bento-surface);
+  border: 1px solid var(--bento-line);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.20);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+html:not([data-theme="light"]) .block .card:hover,
+html:not([data-theme="light"]) .demo-card:hover,
+html:not([data-theme="light"]) .course-card:hover,
+html:not([data-theme="light"]) .topic-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(88,228,129,.5);
+  box-shadow: 0 12px 28px rgba(0,0,0,.28), 0 0 0 1px rgba(88,228,129,.12);
+}
+
+/* 特色小卡（4 个能力卡）：Bento 模块化微光边 */
+html:not([data-theme="light"]) .feature-strip .card,
+html:not([data-theme="light"]) .hero-feature + .grid .card {
+  border: 1px solid var(--bento-line);
+  border-radius: 14px;
+  background: linear-gradient(150deg, var(--bento-surface-2), var(--bento-surface));
+}
+html:not([data-theme="light"]) .feature-strip .card:hover { border-color: var(--bento-primary); }
+
+/* 区块标题：青绿 eyebrow */
+html:not([data-theme="light"]) .section-title { color: var(--text-1); font-weight: 700; }
+html:not([data-theme="light"]) .block-head .section-sub { color: var(--text-3); }
+
+/* 链接与更多 */
+html:not([data-theme="light"]) .more,
+html:not([data-theme="light"]) a { transition: color .18s ease; }
+html:not([data-theme="light"]) .more:hover { color: var(--bento-primary); }
+
+/* 聚焦可见：P0 门禁 UX-005 */
+html:not([data-theme="light"]) :focus-visible {
+  outline: 2px solid var(--bento-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  html:not([data-theme="light"]) .hero-feature { border-radius: 16px; }
+}

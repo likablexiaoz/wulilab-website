@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物理动画实验室 · 1000+ 在线动画｜高中物理互动演示</title>
+  <meta name="description" content="物理动画实验室提供1000+在线物理动画，覆盖力、热、电、光、原等高中物理知识点。支持播放暂停、参数调节、分步观察与现象对比，让抽象规律看得见。">
+  <meta name="keywords" content="高中物理动画,物理动画实验室,在线物理实验,互动演示,力热电光原">
+  <meta name="theme-color" content="#147A4E">
+  <link rel="canonical" href="/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="物理动画实验室 · 1000+ 在线动画">
+  <meta property="og:title" content="物理动画实验室 · 1000+ 在线动画">
+  <meta property="og:description" content="1000+ 在线物理动画，覆盖高中知识点，支持参数调节、分步观察与现象对比。">
+  <meta property="og:url" content="/">
+  <meta property="og:image" content="/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="物理动画实验室 · 1000+ 在线动画">
+  <meta name="twitter:description" content="1000+ 在线物理动画，让抽象规律看得见。">
+  <meta name="twitter:image" content="/images/og-cover.png">
+  <link rel="stylesheet" href="/css/tokens.css?wide=5">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css?v=2">
+  <link rel="stylesheet" href="/css/pages.css">
+      <link rel="stylesheet" href="/css/responsive.css?gutter=3">
+  <link rel="stylesheet" href="/css/ambient.css?stars=3">
+  <link rel="stylesheet" href="/css/theme.css?v=32">
+  <link rel="stylesheet" href="/css/design-system.css?v=ds10">
+  <link rel="stylesheet" href="/css/bento-lab.css?v=bl2">
+  <link rel="stylesheet" href="/css/feature-hub.css?v=fh2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="物理动画">
+</head>
+<body class="home-page">
+  <!-- 两侧留白区环境装饰：仅宽屏显示，不承载信息 -->
+  <div class="ambient left" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span>
+    <span class="readout"></span>
+    <span class="node n1" data-label="A1"></span>
+    <span class="node n2" data-label="A2"></span>
+  </div>
+  <div class="ambient right" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span>
+    <span class="readout"></span>
+  </div>
+
+  <div data-slot="header"></div>
+
+  <main class="site-main">
+    <div class="container">
+      <!-- 首屏 Hero：大标题 + 主推实验 + 数据焦点 -->
+      <section class="hero hero-feature">
+        <div class="hero-copy">
+          <span class="eyebrow">PHYSICS · 高中物理互动课堂</span>
+          <h1>让物理，<br><em>发生在眼前。</em></h1>
+          <p class="lede">从看不见的电场到转瞬即逝的运动轨迹，把抽象公式变成可操作、可观察、可验证的互动实验。</p>
+          <div class="hero-pills" aria-label="快捷功能入口">
+            <a href="/demo/309-wei-xing-bian-gui">动画演示</a>
+            <a href="/phet">PhET 仿真库</a>
+            <a href="/headteacher">班主任工作台</a>
+            <a href="/learn">题目演示</a>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/category">走进交互实验室 <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="/demo/309-wei-xing-bian-gui">从一节实验开始 →</a>
+            <a class="btn" href="#featureHub">全部功能一览 ↓</a>
+          </div>
+          <div class="hero-proof" aria-label="站点数据">
+            <div><b>1079</b><span>教材同步动画</span></div>
+            <div><b>6</b><span>册高中教材</span></div>
+            <div><b>27</b><span>章节分类</span></div>
+          </div>
+        </div>
+        <div class="hero-showcase" id="heroShowcase" aria-roledescription="轮播展示" aria-label="精选实验演示">
+          <div class="showcase-track">
+            <a class="showcase-slide is-active" href="/demo/309-wei-xing-bian-gui" aria-label="打开演示：卫星变轨">
+              <div class="showcase-frame">
+                <img src="/thumbs/tb-a134a64e097178ae.png" alt="卫星变轨演示截图">
+                <span class="showcase-tag">FEATURED EXPERIMENT · 01</span>
+                <span class="showcase-play" aria-hidden="true">▶</span>
+                <div class="showcase-caption"><b>必修二 · 第7章</b><strong>卫星变轨</strong><span>观察速度变化如何改变轨道形状</span></div>
+              </div>
+            </a>
+            <a class="showcase-slide" href="/demo/351-xing-xia-dian-gui-ji-3d-fang-zhen-shi-yan" aria-label="打开演示：星下点轨迹3D仿真实验">
+              <div class="showcase-frame">
+                <img src="/thumbs/tb-2578ba1d93199750.png" alt="星下点轨迹3D仿真实验截图">
+                <span class="showcase-tag">FEATURED EXPERIMENT · 02</span>
+                <span class="showcase-play" aria-hidden="true">▶</span>
+                <div class="showcase-caption"><b>必修二 · 第7章</b><strong>星下点轨迹3D仿真</strong><span>卫星轨道与地面轨迹同步观察</span></div>
+              </div>
+            </a>
+            <a class="showcase-slide" href="/demo/232-lun-bai-xian-lun-tai" aria-label="打开演示：轮摆线（轮胎）">
+              <div class="showcase-frame">
+                <img src="/thumbs/tb-ad227055c774a406.png" alt="轮摆线轮胎演示截图">
+                <span class="showcase-tag">FEATURED EXPERIMENT · 03</span>
+                <span class="showcase-play" aria-hidden="true">▶</span>
+                <div class="showcase-caption"><b>必修二 · 第5章</b><strong>轮摆线（轮胎）</strong><span>追踪车轮边缘点的真实轨迹</span></div>
+              </div>
+            </a>
+            <a class="showcase-slide" href="/demo/864-shi-bo-qi" aria-label="打开演示：示波器">
+              <div class="showcase-frame">
+                <img src="/thumbs/tb-752941bf1bda7be3.png" alt="示波器演示截图">
+                <span class="showcase-tag">FEATURED EXPERIMENT · 04</span>
+                <span class="showcase-play" aria-hidden="true">▶</span>
+                <div class="showcase-caption"><b>选择性必修二 · 第1章</b><strong>示波器</strong><span>把电信号转化为可见的波形</span></div>
+              </div>
+            </a>
+            <a class="showcase-slide" href="/demo/1075-ban-shuai-qi" aria-label="打开演示：半衰期">
+              <div class="showcase-frame">
+                <img src="/thumbs/tb-03fc4c277a5e32a9.png" alt="半衰期演示截图">
+                <span class="showcase-tag">FEATURED EXPERIMENT · 05</span>
+                <span class="showcase-play" aria-hidden="true">▶</span>
+                <div class="showcase-caption"><b>选择性必修三 · 第5章</b><strong>半衰期模拟</strong><span>用随机衰变观察统计规律</span></div>
+              </div>
+            </a>
+          </div>
+          <button class="showcase-arrow prev" type="button" aria-label="上一个演示">‹</button>
+          <button class="showcase-arrow next" type="button" aria-label="下一个演示">›</button>
+          <div class="showcase-dots" aria-label="切换演示">
+            <button class="is-active" type="button" data-dot="0" aria-label="第1个演示"></button>
+            <button type="button" data-dot="1" aria-label="第2个演示"></button>
+            <button type="button" data-dot="2" aria-label="第3个演示"></button>
+            <button type="button" data-dot="3" aria-label="第4个演示"></button>
+            <button type="button" data-dot="4" aria-label="第5个演示"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 功能总览：全站功能 / 入口 / 按钮一览（含真实界面配图） -->
+      <section class="feature-hub" id="featureHub" aria-labelledby="featureHubTitle">
+        <header class="fh-top">
+          <span class="fh-kicker">PLATFORM MAP · 功能总览</span>
+          <h2 class="fh-title" id="featureHubTitle">所有功能与入口，<em>一屏看清。</em></h2>
+          <p class="fh-lede">从知识点探索、互动实验到班级管理，把物理动画实验室的每个板块、常用按钮与真实界面整理成一张可点击的功能地图；点击卡片或按钮即可直达对应页面。</p>
+          <nav class="fh-quicklinks" aria-label="快捷入口">
+            <a href="/demo/309-wei-xing-bian-gui"><i aria-hidden="true"></i>动画演示</a>
+            <a href="/phet"><i aria-hidden="true"></i>PhET 仿真库</a>
+            <a href="/headteacher"><i aria-hidden="true"></i>班主任工作台</a>
+            <a href="/admin/"><i aria-hidden="true"></i>管理员后台</a>
+          </nav>
+        </header>
+
+        <div class="fh-bento" role="group" aria-label="平台数据概览">
+          <article class="fh-bb fh-bb-anim">
+            <div class="fh-bb-head"><span class="fh-bb-icon" aria-hidden="true">▶</span><span class="fh-bb-title">教材同步动画</span><span class="fh-bb-tag">互动演示</span></div>
+            <div class="fh-bb-num"><b>1079</b><span>个动画</span></div>
+            <p class="fh-bb-meta">覆盖必修与选择性必修共 6 册教材、27 个章节分类，支持参数调节与分步观察。</p>
+            <div class="fh-bb-foot">
+              <div class="fh-mini-tags"><span>必修 3 册</span><span>选必 3 册</span></div>
+              <a class="fh-bb-link" href="/category">按主题浏览 →</a>
+            </div>
+          </article>
+
+          <article class="fh-bb fh-bb-teach">
+            <div class="fh-bb-head"><span class="fh-bb-icon" aria-hidden="true">▦</span><span class="fh-bb-title">班主任工作台</span><span class="fh-bb-tag">独立应用</span></div>
+            <div class="fh-bb-num"><b>20+</b><span>个管理模块</span></div>
+            <div class="fh-mini-tags"><span>违纪记录</span><span>请假登记</span><span>成绩分析</span><span>课表管理</span><span>家校沟通</span></div>
+            <div class="fh-bb-foot"><span class="fh-bb-note">班级事务一站式处理</span><a class="fh-bb-link" href="/headteacher">进入工作台 →</a></div>
+          </article>
+
+          <article class="fh-bb fh-bb-phet">
+            <div class="fh-bb-head"><span class="fh-bb-icon" aria-hidden="true">✦</span><span class="fh-bb-title">PhET 交互仿真</span><span class="fh-bb-tag">148 个 · 5 大学科</span></div>
+            <div class="fh-matrix" id="fhMatrix" role="img" aria-label="148 个 PhET 仿真按学科分布：物理 90、数学与统计 40、化学 11、生物 6、地球与空间 1"></div>
+            <div class="fh-matrix-legend" aria-label="学科分布">
+              <span><i class="m-phys" aria-hidden="true"></i>物理 90</span>
+              <span><i class="m-math" aria-hidden="true"></i>数学与统计 40</span>
+              <span><i class="m-chem" aria-hidden="true"></i>化学 11</span>
+              <span><i class="m-bio" aria-hidden="true"></i>生物 6</span>
+              <span><i class="m-earth" aria-hidden="true"></i>地球与空间 1</span>
+            </div>
+          </article>
+
+          <article class="fh-bb fh-bb-map">
+            <div class="fh-bb-head"><span class="fh-bb-icon" aria-hidden="true">◈</span><span class="fh-bb-title">功能板块与入口</span><span class="fh-bb-tag">14 个</span></div>
+            <div class="fh-bb-bars">
+              <div class="fh-bb-row"><span>学习探索</span><div class="fh-bb-track"><i class="c-learn" style="--w:100%"></i></div><b>5</b></div>
+              <div class="fh-bb-row"><span>互动实验</span><div class="fh-bb-track"><i class="c-lab" style="--w:60%"></i></div><b>3</b></div>
+              <div class="fh-bb-row"><span>教学管理</span><div class="fh-bb-track"><i class="c-teach" style="--w:60%"></i></div><b>3</b></div>
+              <div class="fh-bb-row"><span>账号服务</span><div class="fh-bb-track"><i class="c-account" style="--w:60%"></i></div><b>3</b></div>
+            </div>
+            <div class="fh-bb-foot"><span class="fh-bb-note">点击下方卡片查看全部</span><a class="fh-bb-link" href="#featureHubGrid">查看功能卡片 ↓</a></div>
+          </article>
+        </div>
+
+        <div class="fh-bar">
+          <div class="fh-tabs" role="group" aria-label="按功能类别筛选">
+            <button class="fh-tab is-active" type="button" data-filter="all" aria-pressed="true">全部 <small>14</small></button>
+            <button class="fh-tab" type="button" data-filter="learn" aria-pressed="false">学习探索 <small>5</small></button>
+            <button class="fh-tab" type="button" data-filter="lab" aria-pressed="false">互动实验 <small>3</small></button>
+            <button class="fh-tab" type="button" data-filter="teach" aria-pressed="false">教学管理 <small>3</small></button>
+            <button class="fh-tab" type="button" data-filter="account" aria-pressed="false">账号服务 <small>3</small></button>
+          </div>
+          <span class="fh-count" id="fhCount" role="status" aria-live="polite">共 14 个功能入口</span>
+        </div>
+
+        <div class="fh-grid" id="featureHubGrid">
+          <!-- 01 动画演示（宽卡） -->
+          <article class="fh-card is-wide" data-group="learn">
+            <a class="fh-shot" href="/demo/309-wei-xing-bian-gui" aria-label="打开动画演示：卫星变轨">
+              <img src="/images/features/demo.jpg" alt="动画演示页面截图：卫星变轨互动演示与顶部工具栏" width="960" height="600" decoding="async">
+              <span class="fh-badge">核心板块 · 1079 个动画</span>
+              <span class="fh-open">打开演示 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">学习探索 · 01</span><span class="fh-meta-tag">6 册教材同步</span></div>
+              <h3><a href="/demo/309-wei-xing-bian-gui">动画演示</a></h3>
+              <p class="fh-desc">教材同步的互动动画库：支持播放 / 暂停、参数实时调节、分步讲解与现象并排对比，把抽象公式变成可反复观察、可验证的互动过程。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys">
+                  <span>播放 / 暂停</span><span>参数调节</span><span>分步讲解</span><span>并排对比</span><span>收藏</span><span>记笔记</span><span>标记学完</span><span>复制分享链接</span><span>全屏</span>
+                </div>
+              </div>
+              <div class="fh-actions">
+                <a class="fh-btn primary" href="/demo/309-wei-xing-bian-gui">打开演示 →</a>
+                <a class="fh-btn" href="/category">浏览全部演示</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 知识点分类 -->
+          <article class="fh-card" data-group="learn">
+            <a class="fh-shot" href="/category" aria-label="进入知识点分类">
+              <img src="/images/features/category.jpg" alt="知识点分类页截图：按六册教材与章节筛选的胶囊按钮" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-open">进入分类 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">学习探索 · 02</span><span class="fh-meta-tag">27 个章节</span></div>
+              <h3><a href="/category">知识点分类</a></h3>
+              <p class="fh-desc">按六册教材、27 个章节与细分主题逐层筛选演示，支持关键词搜索与分页浏览，快速定位课堂要用的内容。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>全部</span><span>分册筛选</span><span>章节筛选</span><span>关键词搜索</span><span>上一页 / 下一页</span></div>
+              </div>
+              <div class="fh-actions"><a class="fh-btn primary" href="/category">进入知识点分类 →</a></div>
+            </div>
+          </article>
+
+          <!-- 03 系统课程 -->
+          <article class="fh-card" data-group="learn">
+            <a class="fh-shot" href="/courses" aria-label="浏览系统课程">
+              <img src="/images/features/courses.jpg" alt="系统课程页截图：按教材分组的课程卡片与开始学习按钮" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-open">浏览课程 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">学习探索 · 03</span><span class="fh-meta-tag">6 册教材</span></div>
+              <h3><a href="/courses">系统课程</a></h3>
+              <p class="fh-desc">按必修与选择性必修组织教学单元，章节按顺序排列；进入课程可查看章节清单、开始学习并从下一章继续。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>全部教材</span><span>课程卡片</span><span>开始学习</span><span>返回课程列表</span></div>
+              </div>
+              <div class="fh-actions">
+                <a class="fh-btn primary" href="/courses">浏览系统课程 →</a>
+                <a class="fh-btn" href="/roadmap">学习路径</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 学习路径 -->
+          <article class="fh-card" data-group="learn">
+            <a class="fh-shot" href="/roadmap" aria-label="查看学习路径">
+              <img src="/images/features/roadmap.jpg" alt="学习路径页截图：阶段路线图与课程学习进度" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-open">查看路径 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">学习探索 · 04</span><span class="fh-meta-tag">阶段路线图</span></div>
+              <h3><a href="/roadmap">学习路径</a></h3>
+              <p class="fh-desc">以阶段路线图呈现课程先后关系与学习进度，显示已学 / 进行中状态，帮助规划从基础到选必的学习顺序。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>继续学习</span><span>阶段路线图</span><span>查看课程</span></div>
+              </div>
+              <div class="fh-actions">
+                <a class="fh-btn primary" href="/roadmap">查看学习路径 →</a>
+                <a class="fh-btn" href="/courses">全部课程</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 章节地图 -->
+          <article class="fh-card" data-group="learn">
+            <a class="fh-shot" href="/map" aria-label="打开章节地图">
+              <img src="/images/features/map.jpg" alt="章节地图页截图：按教材章节铺开的知识框架卡片" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-open">打开地图 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">学习探索 · 05</span><span class="fh-meta-tag">全册知识框架</span></div>
+              <h3><a href="/map">章节地图</a></h3>
+              <p class="fh-desc">把教材章节铺成一张知识地图，按册次查看章节分布与对应演示，快速建立整册知识框架。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>教材切换</span><span>章节卡片</span><span>进入章节</span></div>
+              </div>
+              <div class="fh-actions"><a class="fh-btn primary" href="/map">打开章节地图 →</a></div>
+            </div>
+          </article>
+
+          <!-- 06 PhET 仿真库 -->
+          <article class="fh-card" data-group="lab">
+            <a class="fh-shot" href="/phet" aria-label="打开 PhET 仿真库">
+              <img src="/images/features/phet.jpg" alt="PhET 仿真库页截图：学科筛选胶囊、统计数字与仿真卡片" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-badge">148 个 HTML5 仿真</span>
+              <span class="fh-open">打开仿真库 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">互动实验 · 06</span><span class="fh-meta-tag">148 个仿真</span></div>
+              <h3><a href="/phet">PhET 仿真库</a></h3>
+              <p class="fh-desc">收录 148 个 PhET HTML5 交互仿真，覆盖物理、数学与统计、化学、生物、地球与空间；支持学科、细分主题与关键词筛选，并可全屏运行。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>学科筛选</span><span>细分主题</span><span>关键词搜索</span><span>全屏运行</span></div>
+              </div>
+              <div class="fh-actions"><a class="fh-btn primary" href="/phet">打开 PhET 仿真库 →</a></div>
+            </div>
+          </article>
+
+          <!-- 07 题目演示 -->
+          <article class="fh-card" data-group="lab">
+            <a class="fh-shot" href="/learn" aria-label="打开题目演示">
+              <img src="/images/features/learn.jpg" alt="题目演示页截图：题目筛选、统计卡与演示播放区" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-open">打开题目演示 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">互动实验 · 07</span><span class="fh-meta-tag">10 个题目演示</span></div>
+              <h3><a href="/learn">题目演示</a></h3>
+              <p class="fh-desc">把高中物理题变成可播放的分步动画；支持按学科、出处筛选与关键词检索，可在当前页直接观看、收藏或保存笔记。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>学科筛选</span><span>出处筛选</span><span>收藏</span><span>重新播放</span><span>全屏</span><span>新窗口</span><span>保存笔记</span></div>
+              </div>
+              <div class="fh-actions">
+                <a class="fh-btn primary" href="/learn">打开题目演示 →</a>
+                <a class="fh-btn" href="/curate">演示编排器</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 08 演示编排器 -->
+          <article class="fh-card" data-group="lab">
+            <a class="fh-shot" href="/curate" aria-label="打开演示编排器">
+              <img src="/images/features/curate.jpg" alt="演示编排器页截图：题目拆解表单与方案输出区" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-badge">JSON / MD 导出</span>
+              <span class="fh-open">开始编排 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">互动实验 · 08</span><span class="fh-meta-tag">方案导出 JSON / MD</span></div>
+              <h3><a href="/curate">演示编排器</a></h3>
+              <p class="fh-desc">填写题目、学情与演示目标，一键生成结构化演示方案；结果支持复制，并可下载 JSON 或 Markdown 文件。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>生成演示方案</span><span>填入示例</span><span>复制当前内容</span><span>下载 JSON</span><span>下载 Markdown</span></div>
+              </div>
+              <div class="fh-actions">
+                <a class="fh-btn primary" href="/curate">开始编排 →</a>
+                <a class="fh-btn" href="/learn">看题目演示</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 09 班主任工作台 -->
+          <article class="fh-card" data-group="teach">
+            <a class="fh-shot" href="/headteacher" aria-label="进入班主任工作台">
+              <img src="/images/features/headteacher.jpg" alt="班主任工作台截图：班级主页数据卡、进度条与左侧功能导航" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-badge">20+ 班级管理模块</span>
+              <span class="fh-open">进入工作台 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">教学管理 · 09</span><span class="fh-meta-tag">20+ 模块</span></div>
+              <h3><a href="/headteacher">班主任工作台</a></h3>
+              <p class="fh-desc">完整的班级管理应用：班级主页、学生管理、成绩分析、偏科诊断、培优台账、课表、作业、请假、违纪、宿舍、家校沟通等 20+ 模块。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>记一条违纪</span><span>请假登记</span><span>新增学生</span><span>批量导入 / 删除</span><span>导出</span><span>同步管家</span><span>导出 CSV</span><span>导入恢复</span></div>
+              </div>
+              <div class="fh-actions"><a class="fh-btn primary" href="/headteacher">进入班主任工作台 →</a></div>
+            </div>
+          </article>
+
+          <!-- 10 教学公告 -->
+          <article class="fh-card" data-group="teach">
+            <a class="fh-shot" href="/notices" aria-label="查看教学公告">
+              <img src="/images/features/notices.jpg" alt="教学公告页截图：公告筛选栏与公告列表" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-open">查看公告 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">教学管理 · 10</span><span class="fh-meta-tag">置顶 · 分类</span></div>
+              <h3><a href="/notices">教学公告</a></h3>
+              <p class="fh-desc">集中发布课程安排、实验通知与平台更新；支持置顶、分类、关键词查询、重置与详情弹层查看。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>关键词查询</span><span>分类筛选</span><span>重置</span><span>上一页 / 下一页</span><span>查看详情</span></div>
+              </div>
+              <div class="fh-actions"><a class="fh-btn primary" href="/notices">查看教学公告 →</a></div>
+            </div>
+          </article>
+
+          <!-- 11 管理员后台 -->
+          <article class="fh-card" data-group="teach">
+            <a class="fh-shot" href="/admin/" aria-label="进入管理员后台">
+              <img src="/images/features/admin.jpg" alt="管理员后台截图：内容管理页的数据概览、筛选栏与操作按钮" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-badge">管理员 · 需登录</span>
+              <span class="fh-open">进入后台 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">教学管理 · 11</span><span class="fh-meta-tag">10 个管理模块</span></div>
+              <h3><a href="/admin/">管理员后台</a></h3>
+              <p class="fh-desc">一站式内容运营后台：内容、分类、课程、题库、公告、题目演示、教学编排、内容审核、用户权限与数据统计。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>新增内容</span><span>上传并解压</span><span>保存配置</span><span>查询 / 重置</span><span>发布 / 归档</span><span>新增用户</span><span>推送必应 IndexNow</span></div>
+              </div>
+              <div class="fh-actions"><a class="fh-btn primary" href="/admin/">进入管理员后台 →</a></div>
+            </div>
+          </article>
+
+          <!-- 12 用户后台 -->
+          <article class="fh-card" data-group="account">
+            <a class="fh-shot" href="/profile" aria-label="进入用户后台">
+              <img src="/images/features/profile.jpg" alt="用户后台截图：账号摘要、学习周报与统计卡片" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-open">进入用户后台 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">账号服务 · 12</span><span class="fh-meta-tag">6 个学习面板</span></div>
+              <h3><a href="/profile">用户后台</a></h3>
+              <p class="fh-desc">汇总账号信息与学习数据：学习周报、进度、收藏夹、笔记、学习轨迹、错题本与学习工具，登录后可跨设备同步。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>学习进度</span><span>收藏夹</span><span>笔记</span><span>学习轨迹</span><span>错题本</span><span>学习工具</span><span>保存笔记</span></div>
+              </div>
+              <div class="fh-actions">
+                <a class="fh-btn primary" href="/profile">进入用户后台 →</a>
+                <a class="fh-btn" href="/login">登录同步</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 13 统一登录 -->
+          <article class="fh-card" data-group="account">
+            <a class="fh-shot" href="/login" aria-label="前往登录">
+              <img src="/images/features/login.jpg" alt="统一登录页截图：登录表单与角色说明" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-open">前往登录 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">账号服务 · 13</span><span class="fh-meta-tag">三角色统一入口</span></div>
+              <h3><a href="/login">统一登录</a></h3>
+              <p class="fh-desc">学生、教师与管理员共用一个登录入口；登录后自动分流——学生与教师进入用户后台，管理员进入内容管理后台。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>用户名</span><span>密码</span><span>登录</span><span>立即注册</span></div>
+              </div>
+              <div class="fh-actions">
+                <a class="fh-btn primary" href="/login">前往登录 →</a>
+                <a class="fh-btn" href="/register">注册账号</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 14 注册账号 -->
+          <article class="fh-card" data-group="account">
+            <a class="fh-shot" href="/register" aria-label="注册账号">
+              <img src="/images/features/register.jpg" alt="注册账号页截图：学生与教师角色选择、教师邀请码与注册表单" width="960" height="600" loading="lazy" decoding="async">
+              <span class="fh-badge">学生 / 教师注册</span>
+              <span class="fh-open">注册账号 ↗</span>
+            </a>
+            <div class="fh-body">
+              <div class="fh-meta"><span class="fh-cat">账号服务 · 14</span><span class="fh-meta-tag">学生 / 教师</span></div>
+              <h3><a href="/register">注册账号</a></h3>
+              <p class="fh-desc">学生可直接注册；教师注册需填写邀请码（可联系管理员获取），管理员账号仅由后台创建。</p>
+              <div class="fh-keys-wrap">
+                <span class="fh-keys-title">页面按钮</span>
+                <div class="fh-keys"><span>学生注册</span><span>教师邀请码</span><span>复制微信号</span><span>创建账号</span><span>前往登录</span></div>
+              </div>
+              <div class="fh-actions">
+                <a class="fh-btn primary" href="/register">注册账号 →</a>
+                <a class="fh-btn" href="/login">已有账号登录</a>
+              </div>
+            </div>
+          </article>
+
+          <p class="fh-empty" id="fhEmpty" hidden>该分类下暂无功能，请切换其他分类查看。</p>
+        </div>
+
+        <!-- 常用按钮速览：按场景归类的页面内按钮名称 -->
+        <div class="fh-button-map" aria-labelledby="fhButtonMapTitle">
+          <div class="fh-bm-head">
+            <div>
+              <h3 id="fhButtonMapTitle">常用按钮速览</h3>
+              <p>按场景整理的各页面关键按钮，点击上方对应功能卡片即可进入页面使用。</p>
+            </div>
+            <span class="fh-bm-note">按钮目录 · 按场景归类</span>
+          </div>
+          <div class="fh-bm-grid">
+            <div class="fh-bm-group">
+              <h4>全站通用</h4>
+              <div class="fh-bm-list"><span>搜索 Ctrl K</span><span>亮 / 暗主题</span><span>登录</span><span>注册</span><span>班级</span><span>问题反馈</span></div>
+            </div>
+            <div class="fh-bm-group">
+              <h4>演示与学习</h4>
+              <div class="fh-bm-list"><span>播放 / 暂停</span><span>参数调节</span><span>分步讲解</span><span>并排对比</span><span>收藏</span><span>记笔记</span><span>标记学完</span><span>复制分享链接</span><span>全屏</span><span>继续学习</span></div>
+            </div>
+            <div class="fh-bm-group">
+              <h4>题目与编排</h4>
+              <div class="fh-bm-list"><span>打开演示编排器</span><span>生成演示方案</span><span>填入示例</span><span>复制当前内容</span><span>下载 JSON</span><span>下载 Markdown</span><span>重新播放</span><span>新窗口</span><span>保存笔记</span></div>
+            </div>
+            <div class="fh-bm-group">
+              <h4>班主任工作台</h4>
+              <div class="fh-bm-list"><span>记一条违纪</span><span>请假登记</span><span>新增学生</span><span>批量导入 / 删除</span><span>导出</span><span>同步管家</span><span>导出 CSV</span><span>导入 JSON 恢复</span><span>发布公告</span></div>
+            </div>
+            <div class="fh-bm-group">
+              <h4>管理员后台</h4>
+              <div class="fh-bm-list"><span>新增内容</span><span>上传并解压</span><span>保存配置</span><span>查询</span><span>重置</span><span>发布 / 归档</span><span>新增用户</span><span>保存注册设置</span><span>推送 IndexNow</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fh-cta">
+          <div class="fh-cta-copy">
+            <span class="fh-cta-kicker">START HERE · 现在开始</span>
+            <strong>从一节看得见的实验开始。</strong>
+            <p>1079 个教材同步动画与 148 个 PhET 仿真已经就绪，挑一个直接打开，或在上方按类别筛选功能入口。</p>
+          </div>
+          <div class="fh-cta-actions">
+            <a class="fh-btn primary" href="/demo/309-wei-xing-bian-gui">打开精选演示 →</a>
+            <a class="fh-btn" href="/phet">浏览 PhET 仿真库</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+  <script src="/js/utils.js?v=utils2"></script>
+  <script src="/js/visitor.js"></script>
+  <script src="/js/layout.js?v=19"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/ambient.js"></script>
+  <script src="/js/seo.js?v=seo4"></script>
+  <script src="/js/hero-showcase.js?v=1"></script>
+  <script src="/js/feature-hub.js?v=fh2"></script>
+  <script src="/js/pwa.js?v=1" defer></script>
+</body>
+</html>

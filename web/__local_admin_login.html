@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>正在进入本地后台</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;color:#023c2d;font:14px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(520px 360px at 10% 4%,rgba(185,238,154,.55),transparent 62%),radial-gradient(480px 340px at 90% 94%,rgba(155,230,184,.50),transparent 64%),linear-gradient(160deg,#f4faf6,#edf7f0 52%,#e9f4ec)}
+    .box{padding:24px 28px;border:1px solid rgba(20,122,78,.18);border-radius:18px;background:linear-gradient(160deg,#ffffff,#f5fcf7);box-shadow:0 24px 60px rgba(2,60,45,.14);text-align:center}
+    b{color:#0b6840}
+  </style>
+</head>
+<body>
+  <div class="box">正在登录本地后台，请稍候…<br><b>physics-lab local admin</b></div>
+  <script>
+    (async function () {
+      try {
+        var r = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: 'admin', password: 'admin123' })
+        });
+        var j = await r.json();
+        if (j.code === 0) {
+          localStorage.setItem('cms_admin_token', j.data.token);
+          localStorage.setItem('cms_user_token', j.data.token);
+          localStorage.setItem('cms_user', JSON.stringify(j.data.user));
+          location.replace('/admin');
+        } else {
+          document.querySelector('.box').textContent = '本地登录失败：' + (j.message || '未知错误');
+        }
+      } catch (e) {
+        document.querySelector('.box').textContent = '本地服务未启动或网络错误。';
+      }
+    })();
+  </script>
+</body>
+</html>

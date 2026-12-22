@@ -1,0 +1,383 @@
+/* ============================================================
+   Forest Profile — 用户后台「森林绿 · 自然专业」Dashboard 风格
+   作用域：body.profile-page，仅影响用户后台，不改全站。
+   配色取自参考图：#E1ECE2 / #9BE6B8 / #023C2D / #B9EE9A / #495952
+   ============================================================ */
+body.profile-page {
+  --forest-bg: #E1ECE2;
+  --forest-mint: #9BE6B8;
+  --forest-lime: #B9EE9A;
+  --forest-deep: #023C2D;
+  --forest-ink: #495952;
+  --forest-surface: #ffffff;
+  --forest-line: #d9e7dc;
+  --forest-soft: #eef6ef;
+  --bg: var(--forest-bg);
+  --btn-ink: #ffffff;
+  --brand-ink: #ffffff;
+  --primary: var(--forest-deep);
+  --primary-line: #bfe3c9;
+  --primary-soft: var(--forest-soft);
+  --text-1: var(--forest-deep);
+  --text-2: var(--forest-ink);
+  --text-3: #7c8d80;
+  --border: var(--forest-line);
+  --surface: var(--forest-surface);
+  --surface-2: #f4f9f4;
+  background: linear-gradient(160deg, var(--forest-bg) 0%, #f3f8f2 42%, #eef5ec 100%);
+  color: var(--forest-ink);
+}
+
+/* 页面头部：深绿标题 + 荧光绿眉标 */
+body.profile-page .page-head { padding-block: 8px 4px; }
+body.profile-page .page-head .eyebrow,
+body.profile-page .crumb .eyebrow { color: #2f7d52; letter-spacing: .12em; }
+body.profile-page .page-head h1 { color: var(--forest-deep); font-weight: 700; }
+body.profile-page .page-head .lede { color: var(--forest-ink); }
+body.profile-page .crumb a { color: var(--forest-ink); }
+body.profile-page .crumb span:last-child { color: var(--forest-deep); }
+
+/* 账号摘要条：深绿渐变卡片，头像荧光绿 */
+body.profile-page .account-bar {
+  border: 1px solid #cfe4d4;
+  border-radius: 16px;
+  background: linear-gradient(100deg, var(--forest-deep) 0%, #0b5c43 100%);
+  color: #eaf6ee;
+  box-shadow: 0 8px 24px rgba(2, 60, 45, .14);
+}
+body.profile-page .account-bar .account-main b { color: #ffffff; }
+body.profile-page .account-bar .account-main span { color: #c4e6d0; }
+body.profile-page .account-avatar {
+  border-color: var(--forest-mint);
+  background: var(--forest-mint);
+  color: var(--forest-deep);
+  font-weight: 700;
+}
+body.profile-page .account-actions a,
+body.profile-page .account-actions button {
+  border-color: rgba(255,255,255,.3);
+  background: rgba(255,255,255,.1);
+  color: #eaf6ee;
+  border-radius: 20px;
+}
+body.profile-page .account-actions a:hover,
+body.profile-page .account-actions button:hover {
+  border-color: var(--forest-mint);
+  color: #ffffff;
+}
+body.profile-page .account-actions .account-admin {
+  border-color: var(--forest-mint);
+  background: var(--forest-mint);
+  color: var(--forest-deep);
+  font-weight: 600;
+}
+
+/* 学习周报：浅薄荷卡片 + 荧光绿数字 */
+body.profile-page .weekly-card {
+  border: 1px solid var(--forest-line);
+  border-radius: 16px;
+  background: var(--forest-surface);
+  box-shadow: 0 6px 20px rgba(2, 60, 45, .06);
+}
+body.profile-page .weekly-head b { color: var(--forest-deep); font-size: 18px; }
+body.profile-page .weekly-grid { gap: 12px; }
+body.profile-page .weekly-grid div {
+  border-radius: 12px;
+  background: linear-gradient(150deg, #f6fbf6, #eef7ef);
+  border: 1px solid #e2efe4;
+  padding: 14px 10px;
+}
+body.profile-page .weekly-grid b { color: var(--forest-deep); }
+body.profile-page .weekly-grid span { color: var(--forest-ink); }
+
+/* 四项统计卡：白底细边，数字深绿，第一张荧光绿强调 */
+body.profile-page .stat-row { gap: 12px; }
+body.profile-page .stat-box {
+  border: 1px solid var(--forest-line);
+  border-radius: 14px;
+  background: var(--forest-surface);
+  padding: 16px 18px;
+  box-shadow: 0 4px 16px rgba(2, 60, 45, .05);
+  transition: transform .18s ease, border-color .18s ease;
+}
+body.profile-page .stat-box:hover { transform: translateY(-2px); border-color: var(--forest-mint); }
+body.profile-page .stat-box .n { color: var(--forest-deep); font-weight: 700; }
+body.profile-page .stat-box:first-child { background: linear-gradient(150deg, #eaf8ee, #f6fbf6); border-color: var(--forest-mint); }
+body.profile-page .stat-box:first-child .n { color: #147a4e; }
+body.profile-page .stat-box .l { color: var(--forest-ink); }
+
+/* Tab：深绿选中态 */
+body.profile-page .profile-tabs {
+  border-bottom: 1px solid var(--forest-line);
+  background: none;
+  gap: 6px;
+}
+body.profile-page .ptab {
+  border-radius: 10px 10px 0 0;
+  padding: 10px 16px;
+  color: var(--forest-ink);
+  border-bottom: 2px solid transparent;
+}
+body.profile-page .ptab:hover { color: var(--forest-deep); background: var(--forest-soft); }
+body.profile-page .ptab.is-active {
+  color: var(--forest-deep);
+  background: var(--forest-surface);
+  border-bottom-color: var(--forest-deep);
+  font-weight: 700;
+}
+
+/* 内容卡片：白底细边，标题深绿 */
+body.profile-page .item-card,
+body.profile-page .tl-item,
+body.profile-page .note-create,
+body.profile-page .empty-state {
+  border: 1px solid var(--forest-line);
+  border-radius: 14px;
+  background: var(--forest-surface);
+}
+body.profile-page .item-title { color: var(--forest-deep); }
+body.profile-page .progress-fill { background: linear-gradient(90deg, var(--forest-mint), #2f9e63); }
+body.profile-page .mini-btn { color: var(--forest-deep); border-color: var(--forest-line); background: var(--forest-surface); }
+body.profile-page .mini-btn:hover { border-color: var(--forest-mint); background: var(--forest-soft); }
+body.profile-page .badge-sm.done { border-color: var(--forest-mint); color: #147a4e; }
+body.profile-page .tl-item::before { border-color: var(--forest-deep); }
+body.profile-page .note-create-status { color: #147a4e; }
+
+/* 学习工具卡片 */
+body.profile-page .extra-grid .card {
+  border: 1px solid var(--forest-line);
+  border-radius: 14px;
+  background: var(--forest-surface);
+}
+body.profile-page .extra-grid h3 { color: var(--forest-deep); }
+body.profile-page .extra-row code { color: #147a4e; }
+
+/* 主按钮森林绿 */
+body.profile-page .btn.primary {
+  background: var(--forest-deep);
+  border-color: var(--forest-deep);
+  color: #ffffff;
+}
+body.profile-page .btn.primary:hover { background: #0b5c43; border-color: #0b5c43; color: #ffffff; }
+
+@media (max-width: 768px) {
+  body.profile-page .account-bar { border-radius: 12px; }
+  body.profile-page .stat-box,
+  body.profile-page .weekly-card { border-radius: 12px; }
+}
+
+/* 页头与页脚：用户后台为浅色森林底，覆盖全站深色玻璃顶栏，避免品牌与导航文字同色不可见 */
+body.profile-page .site-header {
+  background: rgba(243, 249, 244, .92);
+  border-bottom-color: var(--forest-line);
+}
+body.profile-page .site-header.is-scrolled {
+  background: rgba(243, 249, 244, .96);
+  box-shadow: 0 6px 20px rgba(2, 60, 45, .06);
+}
+body.profile-page .brand { color: var(--forest-deep); }
+body.profile-page .brand-mark {
+  background: var(--forest-mint) !important;
+  color: var(--forest-deep) !important;
+  border-color: var(--forest-deep);
+  box-shadow: none;
+}
+body.profile-page .brand-sub { background: var(--forest-soft); color: #147a4e; }
+body.profile-page .site-nav .nav-link { color: var(--forest-ink); }
+body.profile-page .site-nav .nav-link:hover { color: var(--forest-deep); background: var(--forest-soft); }
+body.profile-page .site-nav .nav-link.is-active { color: var(--forest-deep); background: #e2f2e6; }
+body.profile-page .site-nav .nav-link.is-active::after { background: var(--forest-deep); }
+body.profile-page .header-actions .btn {
+  color: var(--forest-ink);
+  border-color: var(--forest-line);
+  background: rgba(255, 255, 255, .7);
+}
+body.profile-page .header-actions .btn:hover { color: var(--forest-deep); background: #ffffff; border-color: var(--forest-mint); }
+body.profile-page .header-actions .header-login { color: var(--forest-deep); border-color: var(--forest-mint); background: var(--forest-mint); }
+body.profile-page .site-footer { background: #ffffff; border-top-color: var(--forest-line); }
+
+/* ============================================================
+   用户后台 · 左侧导航 + 内容区（学生 / 教师共用，对齐管理后台）
+   侧栏沿用深绿渐变 + 荧光青绿选中态；≤1024 转为抽屉
+   ============================================================ */
+body.profile-page .profile-shell {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 8px;
+}
+body.profile-page .profile-main { min-width: 0; }
+body.profile-page .profile-sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: calc(100vh - var(--header-h) - 32px);
+  padding: 16px 12px 14px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 20px;
+  color: #EAF6EE;
+  background:
+    radial-gradient(circle at 18% 4%, rgba(185, 238, 154, .24), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(88, 228, 129, .14), transparent 46%),
+    linear-gradient(180deg, #023C2D 0%, #064936 52%, #0A5842 100%);
+  box-shadow: 0 18px 44px rgba(2, 60, 45, .18), inset 0 1px 0 rgba(255, 255, 255, .05);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+body.profile-page .profile-sidebar::-webkit-scrollbar { width: 6px; }
+body.profile-page .profile-sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .2); border-radius: 6px; }
+
+body.profile-page .pside-brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 6px 14px; margin-bottom: 4px;
+  border-bottom: 1px solid rgba(234, 246, 238, .12);
+  color: #ffffff; text-decoration: none;
+}
+body.profile-page .pside-brand:hover { color: #ffffff; text-decoration: none; }
+body.profile-page .pside-logo {
+  width: 40px; height: 40px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(140deg, #D4F7B8 0%, #9BE6B8 56%, #58E481 100%);
+  color: #023C2D; font-size: 18px; font-weight: 800;
+  box-shadow: 0 8px 20px rgba(2, 24, 18, .30), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+body.profile-page .pside-brand-text { display: grid; min-width: 0; line-height: 1.28; }
+body.profile-page .pside-brand-text b {
+  font-size: 15px; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.profile-page .pside-brand-text small {
+  margin-top: 2px; color: #9BD3B2;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.profile-page .pside-group {
+  margin: 12px 10px 5px;
+  color: #8FC7A8;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; letter-spacing: .16em;
+}
+body.profile-page .pside-group:first-of-type { margin-top: 4px; }
+body.profile-page .pside-nav { display: flex; flex-direction: column; gap: 3px; }
+body.profile-page .pside-quick { display: flex; flex-direction: column; gap: 3px; }
+
+/* 侧栏导航项：覆盖原顶栏 Tab 样式 */
+body.profile-page .profile-sidebar .ptab,
+body.profile-page .profile-sidebar .pside-link {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid transparent; border-bottom: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #D3EBDD;
+  font-family: var(--font-sans); font-size: 14px; font-weight: 500;
+  line-height: 1.3; text-align: left; text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+body.profile-page .profile-sidebar .ptab svg,
+body.profile-page .profile-sidebar .pside-link svg { width: 18px; height: 18px; flex: none; opacity: .88; }
+body.profile-page .profile-sidebar .ptab span,
+body.profile-page .profile-sidebar .pside-link span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+body.profile-page .profile-sidebar .ptab:hover,
+body.profile-page .profile-sidebar .pside-link:hover {
+  background: rgba(255, 255, 255, .08);
+  color: #ffffff;
+  border-color: transparent;
+  text-decoration: none;
+  transform: translateX(1px);
+}
+body.profile-page .profile-sidebar .ptab.is-active {
+  background: linear-gradient(100deg, #D4F7B8 0%, #B9EE9A 58%, #9BE6B8 100%);
+  color: #023C2D;
+  font-weight: 700;
+  border-color: transparent;
+  border-bottom-color: transparent;
+  box-shadow: 0 8px 20px rgba(2, 24, 18, .30), inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+body.profile-page .profile-sidebar .ptab.is-active svg { opacity: 1; }
+body.profile-page .profile-sidebar .pside-quiet {
+  color: #D4F7B8;
+  border-color: rgba(185, 238, 154, .18);
+  background: rgba(185, 238, 154, .05);
+}
+body.profile-page .profile-sidebar .pside-quiet:hover {
+  background: rgba(185, 238, 154, .16);
+  color: #ffffff;
+  border-color: rgba(185, 238, 154, .4);
+}
+body.profile-page .profile-sidebar .pside-link[hidden] { display: none !important; }
+body.profile-page .profile-sidebar .ptab:focus-visible,
+body.profile-page .profile-sidebar .pside-link:focus-visible,
+body.profile-page .profile-side-toggle:focus-visible {
+  outline: 2px solid #B9EE9A;
+  outline-offset: 2px;
+}
+body.profile-page .pside-foot {
+  margin-top: auto; padding: 14px 6px 0;
+  border-top: 1px solid rgba(234, 246, 238, .12);
+}
+body.profile-page .pside-note { color: #8FC7A8; font-size: 11px; line-height: 1.55; }
+
+/* 节标题与面板在侧栏布局下的间距 */
+body.profile-page .profile-main .page-head { padding-top: 2px; }
+body.profile-page .profile-main .tab-panel { min-height: 220px; }
+
+/* 移动端菜单按钮与遮罩（桌面隐藏） */
+body.profile-page .profile-side-toggle {
+  display: none;
+  align-items: center; gap: 7px;
+  min-height: 38px; margin-bottom: 12px; padding: 7px 14px;
+  border: 1px solid #BFE3C9; border-radius: 999px;
+  background: #ffffff; color: #023C2D;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+  line-height: 1.2; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(2, 60, 45, .08);
+  transition: background .18s ease, border-color .18s ease;
+}
+body.profile-page .profile-side-toggle:hover { background: #EEF6EF; border-color: #9BE6B8; }
+body.profile-page .pside-backdrop {
+  position: fixed; inset: 0; z-index: 290;
+  background: rgba(2, 32, 24, .46);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+body.profile-page .pside-backdrop[hidden] { display: none; }
+
+@media (max-width: 1024px) {
+  body.profile-page .profile-shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  body.profile-page .pside-backdrop { top: var(--header-h); }
+  body.profile-page .profile-sidebar {
+    position: fixed; left: 0; top: var(--header-h); bottom: 0;
+    width: min(276px, 84vw); height: auto; max-height: none;
+    border-radius: 0 20px 20px 0;
+    border-left: 0;
+    z-index: 300;
+    transform: translateX(-105%);
+    transition: transform .24s cubic-bezier(.4, 0, .2, 1);
+    box-shadow: 18px 0 50px rgba(2, 30, 22, .35);
+  }
+  body.profile-page.profile-side-open .profile-sidebar { transform: translateX(0); }
+  body.profile-page .profile-side-toggle { display: inline-flex; }
+}
+@media (max-width: 480px) {
+  body.profile-page .profile-sidebar { width: min(260px, 86vw); }
+  body.profile-page .pside-brand-text small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.profile-page .profile-sidebar,
+  body.profile-page .profile-side-toggle,
+  body.profile-page .profile-sidebar .ptab,
+  body.profile-page .profile-sidebar .pside-link { transition: none; }
+  body.profile-page .profile-sidebar .ptab:hover,
+  body.profile-page .profile-sidebar .pside-link:hover { transform: none; }
+}

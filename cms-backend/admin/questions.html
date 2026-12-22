@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>题库管理 · CMS Admin</title>
+  <link rel="stylesheet" href="/admin/style.css?v=btn2">
+  <link rel="stylesheet" href="/admin/design-system.css?v=ds3">
+  <link rel="stylesheet" href="/admin/admin-premium.css?v=ap3">
+  <link rel="stylesheet" href="/admin/tcloud.css?v=tc2">
+  <link rel="stylesheet" href="/admin/forest-admin.css?v=fa3">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="后台导航">
+      <a class="side-brand" href="/admin">
+        <span class="side-logo" aria-hidden="true">物</span>
+        <span class="side-brand-text"><b>物理动画实验室</b><small>CMS 内容管理</small></span>
+      </a>
+      <nav class="side-nav" id="sideNav" aria-label="后台功能导航">
+      <span class="side-group">内容运营</span>
+      <a href="/admin" class="side-link">内容</a>
+      <a href="/admin/categories.html" class="side-link">分类</a>
+      <a href="/admin/courses" class="side-link">课程</a>
+      <a href="/admin/stats.html" class="side-link">统计</a>
+      <a href="/admin/questions.html" class="side-link is-active" aria-current="page">题库</a>
+      <a href="/admin/notices" class="side-link">公告</a>
+      <a href="/admin/question-demos.html" class="side-link">题目演示</a>
+      <a href="/admin/users.html" class="side-link">用户</a>
+      <span class="side-group">教学与治理</span>
+      <a href="/admin/teaching.html" class="side-link">教学编排</a>
+      <a href="/admin/review.html" class="side-link">内容审核</a>
+      <span class="side-group">站点</span>
+      <a href="/" class="side-link site-link">查看站点</a>
+      </nav>
+      <div class="side-foot">
+        <span class="side-foot-note">内容、数据与用户统一运营中</span>
+      </div>
+    </aside>
+    <div class="side-backdrop" id="sideBackdrop" hidden></div>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="side-toggle" id="sideToggle" type="button" aria-label="打开后台导航" aria-controls="adminSidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="top-crumb"><span>运营后台</span><i aria-hidden="true">/</i><b>题库管理</b></div>
+        </div>
+        <div class="top-actions">
+          <span class="api-badge" id="apiBadge">API 连接中…</span>
+          <a href="/" class="top-link site-link">查看站点 ↗</a>
+        </div>
+      </header>
+
+      <main class="wrap">
+    <section class="card qb-card">
+      <div class="qb-head">
+        <div>
+          <h1 class="qb-title">题库管理</h1>
+          <p class="qb-sub">左侧选择内容，右侧维护该内容下的题目</p>
+        </div>
+        <div class="qb-head-actions">
+          <button class="btn" id="refreshBtn">刷新</button>
+          <button class="btn primary" id="newBtn">+ 新增题目</button>
+        </div>
+      </div>
+      <div class="qb-body">
+        <aside class="qb-side">
+          <div class="qb-side-head">
+            <input id="contentSearch" class="search" placeholder="搜索内容标题或 ID" aria-label="搜索内容">
+          </div>
+          <div class="qb-side-count" id="contentCount">内容加载中…</div>
+          <div class="qb-list" id="contentList"></div>
+        </aside>
+        <section class="qb-main">
+          <div class="qb-main-head">
+            <span class="qb-current-label">当前内容</span>
+            <strong id="currentTitle">未选择</strong>
+            <span class="badge published" id="currentCount">0 题</span>
+          </div>
+          <div class="table-wrap">
+            <table class="grid">
+              <thead><tr><th style="width:50px">排序</th><th>题型</th><th>题干</th><th>选项</th><th>答案</th><th style="width:150px">动画 / 演示</th><th style="width:120px">操作</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="empty" id="empty" hidden>该内容暂无题目，点击「新增题目」开始。</div>
+            <div class="empty" id="noSelect">请从左侧选择一个内容</div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" hidden>
+    <div class="drawer-head"><h2 id="drawerTitle">新增题目</h2><button class="close" id="closeDrawer">×</button></div>
+    <div class="drawer-body">
+      <div class="form-row two">
+        <div><label>题型</label><select id="fType" class="sel"><option value="single">单选题</option><option value="multiple">多选题</option><option value="judge">判断题</option><option value="blank">填空题</option></select></div>
+        <div><label>排序值</label><input id="fSort" type="number" value="0"></div>
+      </div>
+      <div class="form-row"><label>题干 *</label><textarea id="fStem" rows="2" placeholder="请输入题干"></textarea></div>
+      <div class="form-row" id="fOptionsRow"><label>选项（每行一个，至少 2 个）</label><textarea id="fOptions" rows="5" placeholder="选项A&#10;选项B&#10;选项C"></textarea></div>
+      <div class="form-row"><label>正确答案（选项序号从 0 开始；填空填文本，多个答案用逗号分隔）</label><input id="fAnswer" placeholder="例如：1 或 0,2 或 自由落体"></div>
+      <div class="form-row"><label>解析</label><textarea id="fExplain" rows="3" placeholder="答案解析"></textarea></div>
+      <div class="form-row"><label>逐选项解析（JSON，键为选项序号，如 {"0":"错误原因","1":"正确，因为…"}）</label><textarea id="fOptionExplain" rows="2" placeholder='{"0":"…","1":"…"}'></textarea></div>
+      <div class="form-row two">
+        <div><label>关联讲解步骤（从 0 开始，留空不关联）</label><input id="fStepIndex" type="number" min="0" placeholder="例如：2"></div>
+        <div><label>允许答错后重做</label><select id="fAllowRetry" class="sel"><option value="0">否</option><option value="1">是</option></select></div>
+      </div>
+      <div class="form-error" id="formError" hidden></div>
+    </div>
+    <div class="drawer-foot"><button class="btn ghost" id="cancelBtn">取消</button><button class="btn primary" id="saveBtn">保存</button></div>
+  </aside>
+
+  <!-- 题目动画管理抽屉 -->
+  <div class="overlay" id="animOverlay" hidden></div>
+  <aside class="drawer anim-drawer" id="animDrawer" hidden>
+    <div class="drawer-head">
+      <h2>题目动画管理 <span id="animQuestionLabel" class="anim-q-label"></span></h2>
+      <button class="close" id="animClose">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="anim-toolbar">
+        <button class="btn sm primary" id="animAddBtn">+ 新增动画</button>
+        <span class="anim-tip" id="animCount">0 个动画</span>
+      </div>
+      <div id="animList" class="anim-list"></div>
+      <div class="empty" id="animEmpty" hidden>该题暂无动画，点击「新增动画」添加。</div>
+
+      <div class="anim-form" id="animForm" hidden>
+        <h3 id="animFormTitle">新增动画</h3>
+        <div class="form-row">
+          <label>动画名称</label>
+          <input id="afTitle" placeholder="例如：自由落体过程演示">
+        </div>
+        <div class="form-row two">
+          <div><label>来源类型</label><select id="afType" class="sel"><option value="link">站内/外部链接</option><option value="html">HTML 代码</option></select></div>
+          <div><label>排序值</label><input id="afSort" type="number" value="0"></div>
+        </div>
+        <div class="form-row" id="afLinkRow">
+          <label>动画链接（/geogebra/ 开头的站内资源，或 http(s) 地址）</label>
+          <select id="afPreset" class="sel" style="margin-bottom:8px">
+            <option value="">从已有演示资源选择…</option>
+          </select>
+          <input id="afContent" placeholder="/geogebra/bx1-ch2.html 或 https://…">
+        </div>
+        <div class="form-row" id="afHtmlRow" hidden>
+          <label>HTML 代码（完整页面或片段）</label>
+          <textarea id="afHtml" rows="8" placeholder="粘贴完整 HTML 代码…"></textarea>
+        </div>
+        <div class="drawer-foot anim-form-foot">
+          <button class="btn ghost" id="animCancel">取消</button>
+          <button class="btn" id="animPreviewForm">预览</button>
+          <button class="btn primary" id="animSave">保存</button>
+        </div>
+      </div>
+
+      <div class="anim-preview" id="animPreview" hidden>
+        <div class="anim-preview-head"><strong id="animPreviewTitle">动画预览</strong><button class="btn sm" id="animPreviewClose">收起</button></div>
+        <div class="anim-stage" id="animStage"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal" id="qdemoModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head"><h2>关联题目演示</h2><button class="close" id="qdemoClose">×</button></div>
+      <div class="modal-body" id="qdemoBody"></div>
+      <div class="drawer-foot"><button class="btn ghost" id="qdemoCancel">取消</button><button class="btn primary" id="qdemoSave">保存关联</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin/utils.js"></script>
+  <script src="/admin/auth-client.js?v=btn3"></script>
+  <script src="/admin/questions-app.js"></script>
+  <script src="/admin/question-animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>内容管理 · CMS Admin</title>
+  <link rel="stylesheet" href="/admin/style.css?v=btn2">
+  <link rel="stylesheet" href="/admin/design-system.css?v=ds3">
+  <link rel="stylesheet" href="/admin/admin-premium.css?v=ap3">
+  <link rel="stylesheet" href="/admin/tcloud.css?v=tc2">
+  <link rel="stylesheet" href="/admin/forest-admin.css?v=fa3">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="后台导航">
+      <a class="side-brand" href="/admin">
+        <span class="side-logo" aria-hidden="true">物</span>
+        <span class="side-brand-text"><b>物理动画实验室</b><small>CMS 内容管理</small></span>
+      </a>
+      <nav class="side-nav" id="sideNav" aria-label="后台功能导航">
+      <span class="side-group">内容运营</span>
+      <a href="/admin" class="side-link is-active" aria-current="page">内容</a>
+      <a href="/admin/categories.html" class="side-link">分类</a>
+      <a href="/admin/courses" class="side-link">课程</a>
+      <a href="/admin/stats.html" class="side-link">统计</a>
+      <a href="/admin/questions.html" class="side-link">题库</a>
+      <a href="/admin/notices" class="side-link">公告</a>
+      <a href="/admin/question-demos.html" class="side-link">题目演示</a>
+      <a href="/admin/users.html" class="side-link">用户</a>
+      <span class="side-group">教学与治理</span>
+      <a href="/admin/teaching.html" class="side-link">教学编排</a>
+      <a href="/admin/review.html" class="side-link">内容审核</a>
+      <span class="side-group">站点</span>
+      <a href="/" class="side-link site-link">查看站点</a>
+      </nav>
+      <div class="side-foot">
+        <span class="side-foot-note">内容、数据与用户统一运营中</span>
+      </div>
+    </aside>
+    <div class="side-backdrop" id="sideBackdrop" hidden></div>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="side-toggle" id="sideToggle" type="button" aria-label="打开后台导航" aria-controls="adminSidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="top-crumb"><span>运营后台</span><i aria-hidden="true">/</i><b>内容管理</b></div>
+        </div>
+        <div class="top-actions">
+          <span class="api-badge" id="apiBadge">API 连接中…</span>
+          <a href="/" class="top-link site-link">查看站点 ↗</a>
+        </div>
+      </header>
+
+      <main class="wrap">
+    <section class="admin-hero">
+      <div>
+        <span class="eyebrow">CONTENT OPERATIONS</span>
+        <h1>内容管理</h1>
+        <p>在一个界面内完成检索、筛选、发布与配置。数据概览与内容列表保持同一视觉节奏。</p>
+      </div>
+      <div class="admin-hero-meta"><div><b id="heroPublished">—</b>已发布</div><div><b id="heroDraft">—</b>草稿</div></div>
+    </section>
+
+    <section class="stats" id="statsBar"></section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="filters">
+          <input id="fKeyword" class="search" placeholder="搜索标题或正文…">
+          <select id="fStatus" class="sel">
+            <option value="">全部状态</option>
+            <option value="draft">草稿</option>
+            <option value="published">已发布</option>
+            <option value="archived">已归档</option>
+          </select>
+          <select id="fCategory" class="sel"><option value="">全部分类</option></select>
+          <button class="btn" id="searchBtn">查询</button>
+          <button class="btn ghost" id="clearBtn">重置</button>
+        </div>
+        <button class="btn primary" id="newBtn">+ 新增内容</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="grid">
+          <thead>
+            <tr><th>ID</th><th>标题</th><th>分类</th><th>状态</th><th>发布时间</th><th>更新时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>暂无内容，点击「新增内容」开始。</div>
+      </div>
+
+      <div class="pager">
+        <span id="pageInfo">共 0 条</span>
+        <div class="pager-btns">
+          <button class="btn sm" id="prevBtn">上一页</button>
+          <span id="pageNum">1</span>
+          <button class="btn sm" id="nextBtn">下一页</button>
+        </div>
+      </div>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <!-- 编辑抽屉 -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" hidden>
+    <div class="drawer-head">
+      <h2 id="drawerTitle">新增内容</h2>
+      <button class="close" id="closeDrawer">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="form-row"><label>标题 *</label><input id="fTitle" placeholder="请输入标题"></div>
+      <div class="form-row two">
+        <div><label>分类</label><select id="fCat" class="sel"></select></div>
+        <div><label>状态</label><select id="fState" class="sel">
+          <option value="draft">草稿</option><option value="published">已发布</option><option value="archived">已归档</option>
+        </select></div>
+      </div>
+      <div class="form-row"><label>摘要</label><textarea id="fSummary" rows="2" placeholder="一句话摘要"></textarea></div>
+      <div class="form-row"><label>正文</label><textarea id="fBody" rows="8" placeholder="正文内容…"></textarea></div>
+
+      <div class="form-row source-box">
+        <label>动画来源</label>
+        <div class="source-tabs">
+          <label class="source-tab"><input type="radio" name="renderMode" value="config" checked> 配置驱动</label>
+          <label class="source-tab"><input type="radio" name="renderMode" value="html"> HTML 代码</label>
+          <label class="source-tab"><input type="radio" name="renderMode" value="package"> ZIP 文件包</label>
+        </div>
+        <div class="source-pane" id="paneConfig"><span class="hint-text">使用物理引擎 + 参数配置驱动（现有演示方式）。</span></div>
+        <div class="source-pane" id="paneHtml" hidden>
+          <textarea id="fHtmlCode" rows="7" placeholder="粘贴完整 HTML 代码，可含内联样式与脚本…"></textarea>
+          <span class="hint-text">单文件动画，前台以沙箱 iframe 渲染。</span>
+        </div>
+        <div class="source-pane" id="panePackage" hidden>
+          <input type="file" id="fZip" accept=".zip">
+          <button class="btn sm" id="uploadBtn" type="button">上传并解压</button>
+          <div id="uploadResult" class="upload-result" hidden></div>
+          <select id="fEntry" class="sel" hidden></select>
+          <span class="hint-text">ZIP 内可含 html/css/js/图片；上传后选择入口页。</span>
+        </div>
+      </div>
+
+      <div class="form-row"><label>作者</label><input id="fAuthor" placeholder="作者"></div>
+      <div class="form-row"><label>标签（逗号分隔）</label><input id="fTags" placeholder="力学, 动力学"></div>
+      <div class="form-error" id="formError" hidden></div>
+      <div class="demo-box" id="demoBox" hidden>
+        <div class="demo-box-head">演示配置 <span id="demoKey"></span></div>
+        <textarea id="demoJson" rows="12" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea>
+        <div class="demo-box-foot">
+          <button class="btn sm" id="saveDemoBtn" type="button">保存演示配置</button>
+          <span class="hint-text" id="demoSaveHint">可直接编辑 JSON：demo_key、params、presets、steps、compare、formulas、metrics、exercise、duration。</span>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <button class="btn ghost" id="cancelBtn">取消</button>
+      <button class="btn primary" id="saveBtn">保存</button>
+    </div>
+  </aside>
+
+  <!-- 详情弹窗 -->
+  <div class="modal" id="detailModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head"><h2>内容详情</h2><button class="close" id="closeDetail">×</button></div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin/utils.js"></script>
+  <script src="/admin/auth-client.js?v=btn3"></script>
+  <script src="/admin/app.js?v=premium1"></script>
+</body>
+</html>

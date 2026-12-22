@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>班主任工作台｜物理动画实验室</title>
+  <meta name="description" content="班主任工作台：违纪记录、请假记录、每位学生次数汇总与数据备份。">
+  <meta name="keywords" content="班主任工作台,违纪记录,请假记录,学生汇总">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#147A4E">
+  <link rel="canonical" href="/workbench">
+  <link rel="stylesheet" href="/css/tokens.css?wide=5">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css?v=2">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css?gutter=3">
+  <link rel="stylesheet" href="/css/ambient.css?stars=3">
+  <link rel="stylesheet" href="/css/theme.css?v=32">
+  <link rel="stylesheet" href="/css/design-system.css?v=ds10">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="物理动画">
+</head>
+<body>
+  <div class="ambient left" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span>
+    <span class="orbit orbit-1"></span><span class="orbit orbit-2"></span><span class="readout"></span><span class="readout"></span>
+  </div>
+  <div class="ambient right" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span>
+    <span class="orbit orbit-1"></span><span class="orbit orbit-2"></span><span class="readout"></span><span class="readout"></span>
+  </div>
+
+  <div data-slot="header"></div>
+  <main class="site-main">
+    <div class="container">
+      <nav class="crumb" aria-label="面包屑"><ol><li><a href="/index.html">首页</a></li><li><span>班主任工作台</span></li></ol></nav>
+      <div class="page-head">
+        <span class="eyebrow">HEAD TEACHER · 班级管理</span>
+        <h1>班主任工作台</h1>
+        <p class="lede">记录违纪与请假，自动生成每位学生的次数汇总。数据保存在当前账号下。</p>
+      </div>
+
+      <div class="wb-backup">
+        <button class="btn sm" id="wbExportJson" type="button">导出 JSON 备份</button>
+        <button class="btn sm" id="wbImportJson" type="button">导入恢复</button>
+        <input type="file" id="wbImportFile" accept="application/json" hidden>
+        <button class="btn sm" id="wbExportCsv" type="button">导出汇总 CSV</button>
+        <button class="btn sm" id="wbSeed" type="button">载入示例数据</button>
+        <button class="btn sm" id="wbClearSeed" type="button">清空示例数据</button>
+      </div>
+
+      <section class="today-panel" id="classToday" aria-label="今天要处理"></section>
+
+      <div class="wb-grid">
+        <section class="wb-card">
+          <h2>违纪记录</h2>
+          <form id="disciplineForm" class="wb-form">
+            <label>学生姓名<input id="dName" list="studentOptions" required></label>
+            <label>日期<input id="dDate" type="date" required></label>
+            <label>类别<select id="dCategory"><option>迟到</option><option>旷课</option><option>课堂纪律</option><option>作业</option><option>其他</option></select></label>
+            <label>程度<select id="dSeverity"><option>一般</option><option>较重</option><option>严重</option></select></label>
+            <label class="full">情况说明<textarea id="dDesc" rows="2" placeholder="简要记录事实，不写情绪化评价"></textarea></label>
+            <label>处理结果<select id="dHandling"><option>待跟进</option><option>已教育</option><option>已联系家长</option><option>已处理</option></select></label>
+            <button class="btn sm primary" type="submit">保存违纪</button>
+          </form>
+          <div id="disciplineList" class="wb-list"></div>
+        </section>
+
+        <section class="wb-card">
+          <h2>请假记录</h2>
+          <form id="leaveForm" class="wb-form">
+            <label>学生姓名<input id="lName" list="studentOptions" required></label>
+            <label>开始日期<input id="lStart" type="date" required></label>
+            <label>结束日期<input id="lEnd" type="date" required></label>
+            <label>类型<select id="lType"><option>病假</option><option>事假</option><option>请假回家</option><option>其他</option></select></label>
+            <label class="full">事由<textarea id="lReason" rows="2" placeholder="简要记录请假原因"></textarea></label>
+            <label>状态<select id="lStatus"><option>待确认</option><option>已批准</option><option>已销假</option></select></label>
+            <button class="btn sm primary" type="submit">保存请假</button>
+          </form>
+          <datalist id="studentOptions"></datalist>
+          <div id="leaveList" class="wb-list"></div>
+        </section>
+      </div>
+
+      <section class="wb-card wb-summary">
+        <div class="wb-summary-head">
+          <div><h2>学生汇总</h2><p class="section-sub">按违纪次数、请假次数排序</p></div>
+          <form id="studentForm" class="wb-add-student">
+            <input id="sName" placeholder="学生姓名" required>
+            <input id="sNo" placeholder="学号（可选）">
+            <button class="btn sm" type="submit">添加学生</button>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table class="grid">
+            <thead><tr><th>学生</th><th>违纪次数</th><th>请假次数</th><th>请假天数</th><th>最近违纪</th><th>最近请假</th></tr></thead>
+            <tbody id="summaryRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+  <script src="/js/utils.js?v=utils2"></script>
+  <script src="/js/visitor.js"></script>
+  <script src="/js/layout.js?v=19"></script>
+  <script src="/js/workbench-app.js?v=class1"></script>
+  <script src="/js/pwa.js?v=1" defer></script>
+</body>
+</html>

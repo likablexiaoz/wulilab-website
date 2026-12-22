@@ -1,0 +1,150 @@
+/* ============================================================
+   Responsive — 三档断点
+   >1200      桌面：1200px 居中容器，三列
+   768–1200   平板：两列
+   <768       移动：单列，卡片间距 16px
+   ============================================================ */
+
+/* ---------- 桌面：>1200 版心两侧留白（参考首页截图：两侧约 6vw，1920 宽约 115px） ---------- */
+@media (min-width: 1201px) {
+  :root { --page-gutter: clamp(64px, 6vw, 120px); }
+}
+
+/* ---------- 平板：768–1200 ---------- */
+@media (min-width: 768px) and (max-width: 1200px) {
+  :root { --page-gutter: 60px; }
+  .header-inner { gap: var(--sp-2); padding-inline: 0; }
+  .site-nav { gap: 0; margin-left: 0; }
+  .nav-link { padding: 7px 8px; font-size: var(--fs-14); }
+  .brand-name { font-size: var(--fs-14); }
+  .hero { padding: var(--sp-5) var(--sp-4); grid-template-columns: 1fr; column-gap: 0; }
+  .hero .eyebrow, .hero h1, .hero .lede, .hero-actions, .hero-visual { grid-column: 1; grid-row: auto; }
+  .hero-visual { grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: var(--sp-4); }
+  .hero h1 { font-size: var(--fs-32); }
+  .hero .lede { font-size: var(--fs-16); }
+  .hero-visual { padding-left: 0; }             /* 单列时取消内缩 */
+  .grid { gap: var(--sp-3); }                    /* 平板卡片间距降到 24px */
+  .grid-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .stage-grid, .learn-layout { grid-template-columns: 1fr; }
+  .side-stack { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .stat-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .course-summary-card { position: static; }
+  .block { margin-top: var(--sp-6); }
+}
+
+/* ---------- 移动：<768 ---------- */
+@media (max-width: 767px) {
+  :root {
+    --page-gutter: 16px;
+    --header-h: 56px;
+    --fs-48: 32px;
+    --fs-32: 24px;
+  }
+
+  /* 单列 + 卡片间距降至 16px */
+  .grid, .grid-2, .grid-3,
+  .hero-visual, .side-stack, .stat-row,
+  .stage-grid, .learn-layout, .report-stats {
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+  }
+  .header-inner { padding-inline: 0; height: var(--header-h); flex-wrap: wrap; gap: 0; }
+  .brand-name { font-size: var(--fs-14); }
+
+  /* 汉堡菜单：1.5px 线条风格，展开为完整面板 */
+  .nav-burger {
+    display: block; margin-left: var(--sp-1);
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    color: var(--text-1); cursor: pointer;
+    font-size: 0;
+  }
+  .nav-burger::before {
+    content: ""; width: 14px; height: 10px;
+    border-top: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    box-shadow: inset 0 3px 0 -1.5px currentColor;
+  }
+  .nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+  .site-nav {
+    display: none; order: 10; width: 100%; flex-direction: column; align-items: stretch;
+    margin: var(--sp-1) 0 0; gap: 2px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: var(--sp-1); box-shadow: var(--shadow-md);
+  }
+  .nav-toggle:checked ~ .site-nav { display: flex; }
+  .nav-link { padding: 10px 12px; }
+  .header-actions { margin-left: auto; }
+  .header-actions .btn { min-height: 34px; padding: 0 10px; font-size: var(--fs-12); }
+
+  /* 区块与卡片 */
+  .block { margin-top: var(--sp-6); }
+  .block + .block { margin-top: var(--sp-6); }
+  .block-head { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .hero { margin-top: var(--sp-3); padding: var(--sp-4) var(--sp-3); grid-template-columns: 1fr; }
+  .hero .eyebrow, .hero h1, .hero .lede, .hero-actions, .hero-visual { grid-column: 1; grid-row: auto; }
+  .hero h1 { max-width: none; }
+  .hero .lede { font-size: var(--fs-16); }
+  .card-body, .tile, .item-card, .quiz-item { padding: var(--sp-2); }
+  .page-head { margin: var(--sp-4) 0 var(--sp-3); }
+
+  /* 选择器在移动端全屏 */
+  .picker-panel { width: 100vw; height: 100vh; max-height: none; border-radius: 0; transform: none; top: 0; left: 0; }
+  .picker-head, .picker-search-wrap, .picker-filters { padding-left: var(--sp-2); padding-right: var(--sp-2); }
+  .picker-results, .picker-result-head { padding-left: var(--sp-2); padding-right: var(--sp-2); }
+  .picker-filter-row { flex-direction: column; gap: 4px; }
+  .picker-filter-label { min-width: 0; padding-top: 0; }
+  .picker-current { max-width: 50vw; }
+  .learn-picker-bar { padding: var(--sp-2); }
+  .btn-back { margin-left: 0; width: 100%; }
+
+  /* 章节行：操作区换行 */
+  .chapter { flex-wrap: wrap; gap: var(--sp-1); }
+  .chapter-main { flex: 1 1 100%; order: 1; }
+  .chapter-idx { order: 0; }
+  .chapter-state { order: 0; margin-left: auto; }
+  .chapter-actions { order: 2; width: 100%; justify-content: flex-end; }
+
+  /* 练习细节 */
+  .quiz-mode-bar { align-items: stretch; }
+  .quiz-mode-tabs { width: 100%; }
+  .quiz-mode { flex: 1; text-align: center; padding: 6px 4px; }
+  .quiz-anim-stage { aspect-ratio: 4/3; }
+  .item-head { flex-direction: column; gap: var(--sp-1); }
+  .item-actions { width: 100%; justify-content: flex-start; }
+  .empty-state { padding: var(--sp-5) var(--sp-2); }
+
+  /* 页脚 */
+  .footer-inner { padding: var(--sp-4) var(--sp-2); gap: var(--sp-3); }
+  .footer-meta { margin-left: 0; width: 100%; }
+}
+
+/* ---------- 超窄：<380px ---------- */
+@media (max-width: 379px) {
+  .brand-name { display: none; }
+  .hero-visual { grid-template-columns: 1fr; }
+  .report-stats { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .card-hover:hover, a.card:hover, .tile:hover, .catalog-card:hover,
+  .course-card:hover, .chapter:hover, .picker-item:hover, .btn:hover {
+    transform: none;
+  }
+}
+
+/* 内容卡可见性兜底：即使入场观察器未触发，内容也必须完整呈现 */
+.tile, .catalog-card, .course-card, .chapter, .stat-box { opacity: 1; }
+
+/* 增强功能移动端适配 */
+@media (max-width: 767px) {
+  .mastery-row { flex-direction: column; align-items: stretch; }
+  .mastery-btns { width: 100%; }
+  .mastery-btn { flex: 1; text-align: center; padding: 6px 4px; }
+  .converter-row input { width: 70px; }
+  .converter-row .sel { flex: 1; }
+  .exp-toolbar input { flex: 1 1 100%; }
+}

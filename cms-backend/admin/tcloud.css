@@ -1,0 +1,266 @@
+/* TCloud Console Skin — 参考腾讯云控制台 / TDesign 布局，配色统一为森林绿
+ * 作为最后一层加载，统一为「森林绿主色 + 浅薄荷底 + 细边框 + 克制圆角」，作为 forest-admin.css 的底层基础。
+ * 保留既有字号放大成果与全部功能，只改变视觉语言。
+ */
+
+:root {
+  /* TDesign 官方色彩令牌 */
+  --td-brand: #147A4E;
+  --td-brand-hover: #1F9D68;
+  --td-brand-active: #0B6840;
+  --td-brand-light: #E6F4EB;
+  --td-success: #2F9E63;
+  --td-success-dark: #0B6840;
+  --td-warning: #B45309;
+  --td-error: #B3261E;
+  --td-page: #E1ECE2;
+  --td-container: #ffffff;
+  --td-ink: #1D3A31;
+  --td-ink2: #495952;
+  --td-ink3: #6B7F72;
+  --td-line: #DCEEE1;
+  --td-line-strong: #CBE3D2;
+  --td-radius: 6px;
+  --td-radius-sm: 3px;
+
+  /* 将基础变量对齐到 TDesign，供既有规则继承 */
+  --blue: #147A4E;
+  --blue-d: #0B6840;
+  --blue-l: #E6F4EB;
+  --green: #0F766E;
+  --amber: #B45309;
+  --red: #B3261E;
+  --line: #DCEEE1;
+  --ink: #1D3A31;
+  --ink2: #495952;
+  --ink3: #6B7F72;
+  --card: #ffffff;
+  --admin-focus: rgba(20, 122, 78, .24);
+}
+
+/* 页面底色：干净的浅灰画布，去除玻璃渐变 */
+body {
+  background: var(--td-page);
+  color: var(--td-ink);
+}
+
+/* 顶栏：白底 + 细分隔线，去掉毛玻璃 */
+body .topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--td-line);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .02);
+}
+body .brand .logo {
+  background: var(--td-brand);
+  color: #ffffff;
+  box-shadow: none;
+  border-radius: var(--td-radius-sm);
+  font-weight: 700;
+}
+
+/* 导航：TDesign 标签式，选中态为浅蓝底 + 蓝色文字 */
+body .top-link {
+  border-color: transparent;
+  border-radius: var(--td-radius-sm);
+  color: var(--td-ink2);
+}
+body .top-link:hover {
+  background: #F1F8F2;
+  border-color: transparent;
+  color: var(--td-brand);
+}
+body .top-link.active {
+  background: var(--td-brand-light);
+  border-color: transparent;
+  color: var(--td-brand);
+  font-weight: 600;
+}
+body .top-link.site-link {
+  background: var(--td-brand);
+  border-color: var(--td-brand);
+  border-radius: var(--td-radius-sm);
+}
+body .top-link.site-link:hover {
+  background: var(--td-brand-hover);
+  color: #ffffff;
+}
+
+/* API 状态徽标：语义色 */
+body .api-badge {
+  background: #E6F6EC;
+  color: var(--td-success-dark);
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+body .api-badge.err {
+  background: #FCEBE9;
+  color: var(--td-error);
+}
+
+/* 按钮层级：主操作腾讯蓝，次操作描边，统一小圆角、无花哨阴影 */
+body .btn {
+  border-color: var(--td-line-strong);
+  border-radius: var(--td-radius-sm);
+  color: var(--td-ink);
+  box-shadow: none;
+}
+body .btn:not(.primary):hover {
+  border-color: var(--td-brand);
+  color: var(--td-brand);
+  box-shadow: none;
+}
+body .btn.primary {
+  background: var(--td-brand);
+  border-color: var(--td-brand);
+  color: #ffffff;
+  box-shadow: none;
+  border-radius: var(--td-radius-sm);
+}
+body .btn.primary:hover {
+  background: var(--td-brand-hover);
+  border-color: var(--td-brand-hover);
+  color: #ffffff;
+  box-shadow: none;
+}
+body .btn.primary:active {
+  background: var(--td-brand-active);
+  border-color: var(--td-brand-active);
+}
+body .btn.danger {
+  color: var(--td-error);
+  border-color: rgba(179, 38, 30, .24);
+  background: #FCEBE9;
+}
+
+/* 表格操作：克制文字链接 */
+body .link-btn {
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--td-radius-sm);
+  color: var(--td-brand);
+}
+body .link-btn:hover {
+  background: var(--td-brand-light);
+  border-color: transparent;
+}
+body .link-btn.red {
+  color: var(--td-error);
+  background: transparent;
+  border-color: transparent;
+}
+
+/* 卡片 / KPI：白底 + 细边框 + 6px 圆角，去掉玻璃与悬浮阴影 */
+body .card,
+body .stat,
+body .kpi,
+body .admin-hero,
+body .stats-head,
+body .wrap > .card {
+  background: #ffffff;
+  border: 1px solid var(--td-line);
+  border-radius: var(--td-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .card:hover,
+body .stat:hover,
+body .kpi:hover {
+  border-color: #B9EE9A;
+  box-shadow: none;
+}
+body .stat:hover,
+body .kpi:hover {
+  transform: none;
+}
+body .stat::before,
+body .kpi::before {
+  background: var(--td-brand);
+}
+body .admin-hero .eyebrow {
+  color: var(--td-brand);
+}
+body .stat.total .n,
+body .kpi.c-blue .n {
+  color: var(--td-brand);
+}
+
+/* 表格：清晰边框分隔 + 浅灰表头 + 淡蓝行悬停 */
+body .grid th {
+  background: #F3FBF5;
+  color: var(--td-ink2);
+  border-bottom: 1px solid var(--td-line);
+}
+body .grid td {
+  border-bottom: 1px solid var(--td-line);
+}
+body .grid tbody tr:hover td {
+  background: #F1FAF4;
+}
+
+/* 徽章状态色：TDesign 语义色阶 */
+body .badge.published {
+  background: #E6F6EC;
+  color: var(--td-success-dark);
+}
+body .badge.draft {
+  background: #FDF1DF;
+  color: #be5a00;
+}
+body .badge.archived {
+  background: #EEF2EF;
+  color: var(--td-ink2);
+}
+
+/* 表单控件：细边框 + 3px 圆角 + 蓝色聚焦环 */
+body input,
+body textarea,
+body select,
+body .sel,
+body .search {
+  border-color: var(--td-line-strong);
+  border-radius: var(--td-radius-sm);
+  color: var(--td-ink);
+  background: #ffffff;
+}
+body input:focus,
+body textarea:focus,
+body select:focus,
+body .sel:focus,
+body .search:focus {
+  border-color: var(--td-brand);
+  box-shadow: 0 0 0 2px var(--td-brand-light);
+}
+
+/* 抽屉 / 弹层：阴影仅用于浮层，圆角收敛为 6px */
+body .drawer,
+body .profile-drawer {
+  border-radius: var(--td-radius) 0 0 var(--td-radius);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, .12);
+}
+body .modal-card {
+  border-radius: var(--td-radius);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .16);
+}
+
+/* 状态提示条 */
+body .dash-state {
+  border-left-color: var(--td-brand);
+  background: var(--td-brand-light);
+  color: var(--td-ink2);
+}
+body .dash-state.error {
+  border-left-color: var(--td-error);
+  background: #FCEBE9;
+}
+
+@media (max-width: 768px) {
+  body .btn,
+  body .btn.sm,
+  body .top-link,
+  body .link-btn {
+    border-radius: var(--td-radius-sm);
+  }
+}

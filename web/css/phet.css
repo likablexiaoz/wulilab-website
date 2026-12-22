@@ -1,0 +1,224 @@
+/* ============================================================
+   PhET 仿真库板块 — Bento 卡片网格 + 青绿强调
+   与 bento-lab.css 同一设计语言（Vivid Complementary #2）
+   深色/亮色双主题：--bento-* 变量在两套主题下分别定义，
+   下方所有 var(--bento-*) 自动跟随主题切换。
+   ============================================================ */
+/* 亮色主题：把 --bento-* 切换为浅色底 + 深绿强调（保证白底对比度） */
+html[data-theme="light"] {
+  --bento-primary: #147a4e;
+  --bento-accent: #0b6840;
+  --bento-bg: #f4faf6;
+  --bento-surface: #ffffff;
+  --bento-surface-2: #eef6f0;
+  --bento-line: #d3e5d8;
+  --bento-ink: #023C2D;
+  --bento-muted: #5f7769;
+}
+.phet-hero {
+  position: relative;
+  margin-bottom: var(--sp-3);
+  padding: 24px 28px;
+  border: 1px solid var(--bento-line, #24382b);
+  border-radius: 20px;
+  background:
+    radial-gradient(560px 260px at 88% 8%, rgba(13,242,80,.10), transparent 60%),
+    radial-gradient(460px 240px at 6% 96%, rgba(88,228,129,.07), transparent 60%),
+    var(--bento-surface, #121C15);
+  box-shadow: 0 18px 50px rgba(0,0,0,.30);
+}
+.phet-hero h2 { margin: 0 0 6px; color: var(--bento-primary, #58E481); font-size: 22px; }
+.phet-hero p { margin: 0; color: var(--text-2); font-size: 14px; max-width: 76ch; }
+.phet-hero .attribution { margin-top: 12px; color: var(--text-3); font-size: 12px; }
+.phet-hero .attribution a { color: var(--bento-primary, #58E481); text-decoration: underline; }
+
+.phet-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: var(--sp-3);
+}
+.phet-stat {
+  padding: 16px 18px;
+  border: 1px solid var(--bento-line, #24382b);
+  border-radius: 14px;
+  background: var(--bento-surface, #121C15);
+}
+.phet-stat b { display: block; color: var(--bento-primary, #58E481); font-size: 26px; font-weight: 700; }
+.phet-stat span { color: var(--text-3); font-size: 13px; }
+
+.phet-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-3);
+}
+.phet-toolbar input[type="search"] {
+  flex: 1 1 320px;
+  min-width: 220px;
+  padding: 12px 16px;
+  border: 1px solid var(--bento-line, #24382b);
+  border-radius: 12px;
+  background: var(--bento-surface, #121C15);
+  color: var(--text-1);
+  font-size: 15px;
+}
+.phet-toolbar input[type="search"]:focus {
+  border-color: var(--bento-primary, #58E481);
+  box-shadow: 0 0 0 3px rgba(88,228,129,.22);
+  outline: none;
+}
+.phet-subbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: -4px 0 var(--sp-3);
+}
+.phet-sublabel { color: var(--text-3); font-size: 12px; flex: none; }
+.phet-result { color: var(--text-3); font-size: 12px; margin: 0 0 10px; }
+.phet-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.phet-chip {
+  padding: 8px 16px;
+  border: 1px solid var(--bento-line, #24382b);
+  border-radius: 999px;
+  background: var(--bento-surface-2, #18261d);
+  color: var(--text-2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+.phet-chip:hover { border-color: var(--bento-primary, #58E481); color: var(--bento-primary, #58E481); }
+.phet-chip.is-active {
+  border-color: var(--bento-primary, #58E481);
+  background: rgba(88,228,129,.14);
+  color: var(--bento-primary, #58E481);
+  font-weight: 600;
+}
+.phet-chip-sub { padding: 6px 13px; font-size: 12px; }
+
+.phet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+.phet-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bento-line, #24382b);
+  border-radius: 16px;
+  background: var(--bento-surface, #121C15);
+  overflow: hidden;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.phet-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(88,228,129,.5);
+  box-shadow: 0 12px 28px rgba(0,0,0,.28), 0 0 0 1px rgba(88,228,129,.12);
+}
+.phet-card-thumb {
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(150deg, var(--bento-surface-2, #18261d), var(--bento-surface, #121C15));
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid var(--bento-line, #24382b);
+  overflow: hidden;
+}
+.phet-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phet-card-thumb span {
+  font-family: var(--font-mono, monospace);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--bento-primary, #58E481);
+  opacity: .55;
+}
+.phet-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.phet-card-title { margin: 0; color: var(--text-1); font-size: 15px; font-weight: 600; line-height: 1.4; }
+.phet-card-sub { color: var(--text-3); font-size: 12px; }
+.phet-card-desc {
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.phet-card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.phet-subject {
+  padding: 2px 10px;
+  border: 1px solid var(--bento-line, #24382b);
+  border-radius: 999px;
+  color: var(--text-3);
+  font-size: 11px;
+}
+.phet-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 14px;
+  border: 1px solid var(--bento-primary, #58E481);
+  border-radius: 999px;
+  background: rgba(88,228,129,.12);
+  color: var(--bento-primary, #58E481);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease;
+}
+.phet-open:hover { background: var(--bento-primary, #58E481); color: #06210f; }
+.phet-empty { grid-column: 1 / -1; padding: 48px 20px; text-align: center; color: var(--text-3); }
+
+/* 仿真全屏查看层 */
+.phet-viewer[hidden] { display: none; }
+.phet-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(4, 10, 7, .94);
+  display: flex;
+  flex-direction: column;
+}
+.phet-viewer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--bento-line, #24382b);
+  color: var(--text-1);
+}
+.phet-viewer-head strong { font-size: 15px; }
+.phet-viewer-head button {
+  padding: 8px 16px;
+  border: 1px solid var(--bento-primary, #58E481);
+  border-radius: 999px;
+  background: rgba(88,228,129,.12);
+  color: var(--bento-primary, #58E481);
+  cursor: pointer;
+  font-size: 13px;
+}
+.phet-viewer iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+
+/* ---------- 亮色主题微调 ---------- */
+html[data-theme="light"] .phet-hero {
+  background:
+    radial-gradient(560px 260px at 88% 8%, rgba(31,160,99,.10), transparent 60%),
+    radial-gradient(460px 240px at 6% 96%, rgba(88,228,129,.08), transparent 60%),
+    #ffffff;
+  box-shadow: 0 10px 30px rgba(2,60,45,.06);
+}
+html[data-theme="light"] .phet-card:hover {
+  box-shadow: 0 10px 26px rgba(2,60,45,.10), 0 0 0 1px rgba(20,122,78,.14);
+}
+html[data-theme="light"] .phet-open:hover,
+html[data-theme="light"] .phet-viewer-head button:hover { color: #ffffff; }
+/* 全屏查看层始终深色（仿真画面多为深色），文字保持亮色 */
+html[data-theme="light"] .phet-viewer-head { color: #eaf6ee; }
+
+@media (max-width: 768px) {
+  .phet-stats { grid-template-columns: repeat(2, 1fr); }
+  .phet-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .phet-hero { padding: 18px; border-radius: 16px; }
+}

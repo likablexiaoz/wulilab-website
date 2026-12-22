@@ -1,0 +1,64 @@
+/* 教学公告：首页摘要 + 公告列表/详情 */
+
+.notice-home-list, .notice-list { display: grid; gap: var(--sp-1); }
+
+.notice-home-item, .notice-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: var(--sp-2);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.notice-home-item:hover, .notice-item:hover { border-color: var(--primary-line); box-shadow: var(--shadow-md); }
+.notice-home-item.is-pinned, .notice-item.is-pinned { border-left: 3px solid var(--primary); }
+.notice-home-item { display: flex; gap: var(--sp-2); align-items: flex-start; }
+.notice-home-date {
+  min-width: 92px; color: var(--text-3); font-family: var(--font-mono); font-size: var(--fs-12);
+  padding-top: 2px;
+}
+.notice-home-main { flex: 1; min-width: 0; }
+.notice-home-main h3 { margin: 0 0 4px; font-size: var(--fs-16); color: var(--text-1); }
+.notice-home-main p {
+  margin: 0; color: var(--text-2); font-size: var(--fs-14); line-height: 1.6;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.notice-item-head { display: flex; justify-content: space-between; gap: var(--sp-2); align-items: flex-start; }
+.notice-item-head h3 { margin: 0 0 6px; font-size: var(--fs-16); color: var(--text-1); }
+.notice-item-meta { color: var(--text-3); font-size: var(--fs-12); font-family: var(--font-mono); }
+.notice-item-body { margin: var(--sp-1) 0 0; color: var(--text-2); font-size: var(--fs-14); line-height: 1.7; }
+.notice-item-actions { display: flex; align-items: center; gap: var(--sp-1); flex: none; }
+
+.notice-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 20px;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: var(--fs-12); margin-right: 6px;
+}
+.notice-pin-tag { background: var(--accent-soft, var(--primary-soft)); color: var(--accent, var(--primary)); }
+
+.notice-filters { display: flex; flex-wrap: wrap; gap: var(--sp-1); align-items: center; margin-bottom: var(--sp-2); }
+.notice-filters input, .notice-filters select {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text-1); font-family: var(--font-sans); font-size: var(--fs-14);
+  outline: none; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.notice-filters input { flex: 1; min-width: 200px; }
+.notice-filters input:focus, .notice-filters select:focus { border-color: var(--primary); box-shadow: var(--ring); }
+
+.notice-state { padding: var(--sp-3); text-align: center; color: var(--text-3); font-size: var(--fs-14); }
+.notice-state button { margin-left: var(--sp-1); }
+
+.notice-modal { position: fixed; inset: 0; z-index: 80; background: rgba(20,40,70,.35); display: flex; align-items: center; justify-content: center; padding: var(--sp-2); }
+.notice-modal-card {
+  width: min(720px, 100%); max-height: 86vh; overflow: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg, var(--shadow-md)); padding: var(--sp-3);
+}
+.notice-modal-head { display: flex; justify-content: space-between; gap: var(--sp-2); align-items: flex-start; }
+.notice-modal-head h2 { margin: 0 0 6px; font-size: var(--fs-20); color: var(--text-1); }
+.notice-modal-body { margin-top: var(--sp-2); color: var(--text-1); font-size: var(--fs-14); line-height: 1.9; white-space: pre-wrap; }
+
+@media (max-width: 768px) {
+  .notice-home-item { flex-direction: column; gap: 6px; }
+  .notice-home-date { min-width: 0; }
+  .notice-item-head { flex-direction: column; }
+  .notice-filters input { min-width: 0; width: 100%; }
+}

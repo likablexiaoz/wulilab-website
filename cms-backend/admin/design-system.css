@@ -1,0 +1,127 @@
+/* DESIGN.md 本地试运行：后台视觉规范补丁 */
+:root {
+  --admin-radius-action: 6px;
+  --admin-radius-card: 14px;
+  --admin-focus: rgba(24, 95, 165, .35);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--admin-focus);
+  outline-offset: 2px;
+}
+
+.btn,
+.btn.sm,
+.btn.primary,
+.link-btn,
+.top-link {
+  border-radius: var(--admin-radius-action);
+  font-weight: 600;
+}
+.btn { min-height: 36px; }
+.btn.sm { min-height: 34px; padding: 6px 12px; }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.primary:hover { background: #0C447C; color: #fff; }
+.btn.danger { color: var(--red); border-color: rgba(153,60,29,.32); background: rgba(153,60,29,.06); }
+
+input,
+select,
+textarea,
+.sel,
+.search {
+  font-family: var(--font);
+  font-size: 16px;
+  min-height: 44px;
+  border-radius: var(--admin-radius-action);
+  padding: 9px 12px;
+}
+textarea { min-height: 88px; line-height: 1.6; }
+
+.card,
+.kpi,
+.stat,
+.drawer,
+.profile-drawer,
+.modal {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--admin-radius-card);
+  box-shadow: none;
+}
+
+.topbar { border-bottom: 1px solid var(--line); }
+.top-link { min-height: 34px; }
+.top-link.active { color: var(--blue); background: var(--blue-l); }
+
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--admin-radius-action);
+  background: #F8FBFF;
+}
+.link-btn.red { color: var(--red); border-color: rgba(153,60,29,.28); background: #FFF7F4; }
+
+/* P4：后台抽屉与弹层精修 */
+.drawer,
+.profile-drawer {
+  border-radius: var(--admin-radius-card) 0 0 var(--admin-radius-card);
+  border-left: 1px solid var(--line);
+  box-shadow: none;
+}
+.modal-card {
+  border-radius: var(--admin-radius-card);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.drawer-head,
+.modal-head,
+.profile-head {
+  padding: 18px 20px;
+}
+.drawer-body,
+.modal-body,
+.profile-body {
+  padding: 18px 20px;
+}
+.drawer-body .form-row,
+.profile-body .form-row {
+  margin-bottom: 12px;
+  gap: 6px;
+}
+.drawer-body input,
+.drawer-body select,
+.drawer-body textarea,
+.profile-body input,
+.profile-body select,
+.profile-body textarea {
+  min-height: 44px;
+  font-size: 16px;
+  border-radius: var(--admin-radius-action);
+  background: #fff;
+}
+.drawer-foot,
+.profile-foot {
+  padding: 14px 20px;
+}
+.empty-state,
+.mini-empty {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .btn,
+  .btn.sm,
+  .top-link { min-height: 44px; }
+  .top-actions { width: 100%; }
+  .row-actions { flex-direction: column; align-items: stretch; }
+  .link-btn { width: 100%; min-height: 44px; }
+  .drawer,
+  .profile-drawer { border-radius: 0; border-left: 0; }
+}

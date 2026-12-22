@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物理动画演示 · 自由落体与空气阻力</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span>物理动画实验室 · 1000+ 在线动画</div>
+    <nav class="topnav">
+      <a class="active" href="#demo">动画演示</a>
+      <a href="#learn">讲解</a>
+      <a href="#exercise">练习</a>
+      <button class="icon-btn" id="favBtn" title="收藏本演示" aria-label="收藏">☆</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- 主体：动画演示 -->
+    <section class="stage-col" id="demo">
+      <div class="page-head">
+        <div class="crumb">力学 / 运动学 / <span>自由落体</span></div>
+        <h1 id="demoTitle">自由落体与空气阻力</h1>
+        <p class="brief" id="demoBrief"></p>
+        <div class="config-source local" id="configSource">配置加载中…</div>
+      </div>
+
+      <div class="stage-card">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="sceneCanvas" width="720" height="440"></canvas>
+          <div class="landed-badge" id="landedBadge">已落地</div>
+        </div>
+
+        <!-- 播放控制条 -->
+        <div class="control-bar">
+          <button class="play-btn" id="playBtn" aria-label="播放">
+            <span class="ico-play" id="playIcon"></span>
+          </button>
+          <button class="ctrl-btn" id="resetBtn" title="重置">↺</button>
+          <span class="time-label" id="timeLabel">0.00 s</span>
+          <input type="range" class="seek" id="seekBar" min="0" max="6" step="0.01" value="0" aria-label="进度">
+          <div class="speed-group" role="group" aria-label="播放速度">
+            <button class="speed-btn" data-speed="0.25" aria-label="播放速度 0.25 倍">0.25×</button>
+            <button class="speed-btn" data-speed="0.5" aria-label="播放速度 0.5 倍">0.5×</button>
+            <button class="speed-btn active" data-speed="1" aria-label="播放速度 1 倍">1×</button>
+            <button class="speed-btn" data-speed="1.5" aria-label="播放速度 1.5 倍">1.5×</button>
+            <button class="speed-btn" data-speed="2" aria-label="播放速度 2 倍">2×</button>
+          </div>
+          <button class="ctrl-btn compare-toggle" id="compareBtn" title="现象对比">对比</button>
+        </div>
+      </div>
+
+      <!-- 现象对比区 -->
+      <div class="compare-card" id="compareCard" hidden>
+        <div class="card-head">
+          <h3>现象对比</h3>
+          <span class="hint">同一高度同时释放，观察落地先后</span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-pane" id="comparePaneA">
+            <div class="pane-title">场景 A · 真空</div>
+            <canvas class="compare-canvas" width="340" height="260"></canvas>
+            <div class="pane-stats" id="paneStatsA"></div>
+          </div>
+          <div class="compare-pane" id="comparePaneB">
+            <div class="pane-title">场景 B · 有阻力</div>
+            <canvas class="compare-canvas" width="340" height="260"></canvas>
+            <div class="pane-stats" id="paneStatsB"></div>
+          </div>
+        </div>
+        <div class="diff-banner" id="diffBanner"></div>
+      </div>
+
+      <!-- 分步讲解 -->
+      <div class="steps-card" id="learn">
+        <div class="card-head"><h3>分步讲解</h3><span class="hint">点击任一步可定位到对应时刻</span></div>
+        <div class="steps-layout">
+          <div class="step-list" id="stepList"></div>
+          <div class="step-detail" id="stepDetail">
+            <div class="step-title" id="stepTitle">选择一个步骤</div>
+            <p class="step-text" id="stepText">分步讲解会带你逐步理解落体运动的规律。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 侧栏：参数 / 预设 / 数据 -->
+    <aside class="side-col">
+      <div class="panel">
+        <div class="card-head"><h3>实验参数</h3><button class="text-btn" id="resetParams">恢复默认</button></div>
+        <div class="preset-row" id="presetRow"></div>
+        <div class="param-list" id="paramList"></div>
+        <p class="param-notice" id="paramNotice" hidden>参数已更新，点击「重置」后用新参数重新演示。</p>
+      </div>
+
+      <div class="panel">
+        <div class="card-head"><h3>实时数据</h3><span class="live-dot"></span></div>
+        <div class="data-grid" id="dataGrid"></div>
+        <div class="chart-wrap">
+          <div class="chart-title"><span id="chartTitle">速度—时间曲线</span> <span class="legend"><i></i><span id="chartLegend">v (m/s)</span></span></div>
+          <canvas id="chartCanvas" width="300" height="150"></canvas>
+        </div>
+        <div class="formula-box" id="formulaBox"></div>
+      </div>
+
+      <div class="panel note-panel" id="exercise">
+        <div class="card-head"><h3>想一想</h3></div>
+        <p class="exercise-q">在真空中，一片羽毛和一个铁球从同一高度同时释放，谁先落地？</p>
+        <div class="exercise-opt" data-answer="A">A. 铁球先落地</div>
+        <div class="exercise-opt" data-answer="B">B. 羽毛先落地</div>
+        <div class="exercise-opt" data-answer="C">C. 同时落地</div>
+        <div class="exercise-feedback" id="exerciseFeedback"></div>
+      </div>
+
+      <!-- 我的笔记（接入学习数据接口） -->
+      <div class="panel note-panel" id="myNotes">
+        <div class="card-head"><h3>我的笔记</h3></div>
+        <div class="note-compose">
+          <textarea id="noteInput" rows="2" placeholder="记录你的观察或疑问…"></textarea>
+          <button class="btn btn-sm" id="noteAdd">保存笔记</button>
+        </div>
+        <div class="note-list" id="noteList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/demos.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/learning-client.js"></script>
+  <script src="js/config-loader.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* ============================================================
+   Profile — 学习中心（Tab / 进度 / 笔记 / 轨迹）
+   ============================================================ */
+.profile-tabs {
+  display: flex; gap: var(--sp-1);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--sp-4); overflow-x: auto;
+  background: linear-gradient(90deg, transparent, var(--border) 6%, var(--border) 94%, transparent) bottom / 100% 1px no-repeat;
+}
+.ptab {
+  border: none; background: none; padding: 10px 18px;
+  color: var(--text-2); font-size: var(--fs-14); font-family: var(--font-sans);
+  cursor: pointer; white-space: nowrap; flex: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.ptab:hover { color: var(--primary); }
+.ptab.is-active { color: var(--primary); font-weight: 600; border-bottom-color: var(--primary); }
+.tab-panel { min-height: 200px; }
+.profile-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.item-card {
+  padding: var(--sp-3);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-1); }
+.item-head > div:first-child { min-width: 0; }
+.item-title { color: var(--text-1); font-size: var(--fs-16); font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.item-meta { margin-top: 2px; color: var(--text-3); font-size: var(--fs-14); font-family: var(--font-mono); }
+.item-body { color: var(--text-2); font-size: var(--fs-14); white-space: pre-wrap; word-break: break-word; line-height: 1.7; }
+.item-actions { display: flex; gap: var(--sp-1); flex: none; flex-wrap: wrap; justify-content: flex-end; }
+
+.mini-btn {
+  padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--primary); font-size: var(--fs-14); cursor: pointer;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.mini-btn:hover { border-color: var(--primary); }
+.badge-sm { display: inline-block; margin-left: var(--sp-1); padding: 2px 8px; border: 1px solid var(--border); border-radius: 20px; color: var(--text-3); font-size: var(--fs-12); font-family: var(--font-mono); }
+.badge-sm.done { border-color: var(--primary-line); color: var(--primary); }
+.badge-sm.doing { border-color: var(--border); color: var(--text-2); }
+
+.progress-track { height: 6px; margin-top: var(--sp-2); background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 20px; transition: width var(--dur) var(--ease); }
+.note-edit {
+  width: 100%; padding: var(--sp-1); margin-bottom: var(--sp-1);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-family: var(--font-sans); font-size: var(--fs-14); resize: vertical; outline: none;
+}
+.empty-state {
+  padding: var(--sp-5) var(--sp-3); text-align: center;
+  color: var(--text-3); background: var(--surface);
+  border: 1px dashed var(--border); border-radius: var(--radius);
+}
+.empty-state a { display: inline-block; margin-top: var(--sp-2); }
+
+/* 学习轨迹：1px 线条时间轴 */
+.timeline { position: relative; padding-left: 26px; }
+.timeline::before {
+  content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px;
+  width: 1px; background: var(--border);
+}
+.tl-item {
+  position: relative; padding: var(--sp-2); margin-bottom: var(--sp-2);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.tl-item::before {
+  content: ""; position: absolute; left: -23px; top: 18px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--surface); border: 1.5px solid var(--primary);
+}
+.tl-item.wrong::before { border-color: var(--text-1); }
+
+/* 新建笔记：学习中心内直接写入 */
+.note-create {
+  margin-bottom: var(--sp-3); padding: var(--sp-2);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  display: grid; gap: 6px;
+}
+.note-create label { color: var(--text-2); font-size: var(--fs-12); }
+.note-create select, .note-create textarea {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface-2); color: var(--text-1); font-family: var(--font-sans); font-size: var(--fs-14);
+  outline: none; resize: vertical;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.note-create select:focus, .note-create textarea:focus { border-color: var(--primary); box-shadow: var(--ring); }
+.note-create-actions { display: flex; align-items: center; gap: var(--sp-1); }
+.note-create-status { color: var(--primary); font-size: var(--fs-12); }
+
+/* 学习工具回流 */
+.extra-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.extra-grid h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-16); }
+.extra-list { display: grid; gap: 6px; color: var(--text-2); font-size: var(--fs-14); line-height: 1.6; }
+.extra-row { padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.extra-row code { font-family: var(--font-mono); color: var(--primary); }
+.extra-empty { color: var(--text-3); }
+@media (max-width: 768px) { .extra-grid { grid-template-columns: 1fr; } }
+
+/* 学习周报与变式训练 */
+.weekly-card {
+  margin-bottom: var(--sp-3); padding: var(--sp-3);
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+}
+.weekly-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--sp-2); }
+.weekly-head span { color: var(--text-3); font-size: var(--fs-12); }
+.weekly-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.weekly-grid div { padding: 12px; border-radius: 8px; background: var(--surface-2); text-align: center; }
+.weekly-grid b { display: block; color: var(--primary); font-size: var(--fs-24); font-family: var(--font-mono); }
+.weekly-grid span { color: var(--text-2); font-size: var(--fs-12); }
+.weekly-card p { margin: var(--sp-2) 0 0; color: var(--text-3); font-size: var(--fs-12); }
+.variation-list { display: grid; gap: 8px; margin-top: var(--sp-3); }
+.variation-list h3 { margin: 0; font-size: var(--fs-16); }
+.variation-list .extra-row b { color: var(--text-1); }
+
+/* 用户后台：账号摘要 */
+.account-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); flex-wrap: wrap;
+  margin-bottom: var(--sp-3); padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--primary-line); border-radius: 12px;
+  background: linear-gradient(100deg, var(--primary-soft), var(--surface));
+}
+.account-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.account-avatar {
+  width: 38px; height: 38px; flex: none; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--primary-line); border-radius: 50%;
+  background: var(--primary-soft); color: var(--primary); font-family: var(--font-mono); font-size: var(--fs-14);
+}
+.account-main b { display: block; color: var(--text-1); font-size: var(--fs-16); }
+.account-main span { display: block; color: var(--text-2); font-size: var(--fs-12); }
+.account-actions { display: flex; align-items: center; gap: var(--sp-1); flex-wrap: wrap; }
+.account-actions a, .account-actions button {
+  padding: 6px 12px; border: 1px solid var(--border); border-radius: 20px;
+  background: var(--surface); color: var(--text-2); font-family: var(--font-sans);
+  font-size: var(--fs-12); text-decoration: none; cursor: pointer;
+}
+.account-actions a:hover, .account-actions button:hover { color: var(--primary); border-color: var(--primary-line); }
+.account-actions .account-admin { color: var(--primary); border-color: var(--primary-line); background: var(--primary-soft); }

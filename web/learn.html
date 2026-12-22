@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高中物理题目演示动画｜物理动画实验室</title>
+  <meta name="description" content="按题干检索高中物理题目演示动画，内联播放力学、电磁学典型题目的关键过程与临界条件，辅助理解题意与解题路径。">
+  <meta name="keywords" content="题目演示动画,高中物理题,物理动画解析,电磁学动画,力学动画">
+  <meta name="theme-color" content="#147A4E">
+  <link rel="canonical" href="/learn">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="物理动画实验室 · 1000+ 在线动画">
+  <meta property="og:title" content="高中物理题目演示动画">
+  <meta property="og:description" content="按题干检索题目演示动画，内联播放典型题目的关键过程。">
+  <meta property="og:url" content="/learn">
+  <meta property="og:image" content="/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="高中物理题目演示动画">
+  <meta name="twitter:description" content="按题干检索并播放物理题目演示动画。">
+  <meta name="twitter:image" content="/images/og-cover.png">
+  <link rel="stylesheet" href="/css/tokens.css?wide=5">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css?v=2">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/question-demo.css?v=mob1">
+  <link rel="stylesheet" href="/css/responsive.css?gutter=3">
+  <link rel="stylesheet" href="/css/ambient.css?stars=3">
+  <link rel="stylesheet" href="/css/theme.css?v=32">
+  <link rel="stylesheet" href="/css/design-system.css?v=ds10">
+  <link rel="stylesheet" href="/css/bento-lab.css?v=bl2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="物理动画">
+</head>
+<body>
+  <div class="ambient left" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span><span class="readout"></span>
+    <span class="node n1" data-label="A1"></span><span class="node n2" data-label="A2"></span>
+  </div>
+  <div class="ambient right" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span>
+    <span class="readout"></span><span class="readout"></span>
+  </div>
+
+  <div data-slot="header"></div>
+
+  <main class="site-main">
+    <div class="container">
+      <nav class="crumb" aria-label="面包屑"><ol><li><a href="/index.html">首页</a></li><li><span>题目演示</span></li></ol></nav>
+      <div class="page-head">
+        <span class="eyebrow">QUESTION DEMO · 题目演示</span>
+        <h1>题目演示动画</h1>
+        <p class="lede">按题目检索演示动画，在当前页直接观看。这里只收录题目配套动画，与教材动画演示相互独立。</p>
+        <a class="btn btn-primary curate-entry" href="/curate">✦ 打开演示编排器</a>
+      </div>
+
+      <div class="qd-stats">
+        <div class="qd-stat"><b id="qdTotal">0</b><span>演示总数</span></div>
+        <div class="qd-stat"><b id="qdWatched">0</b><span>已观看</span></div>
+        <div class="qd-stat"><b id="qdFavCount">0</b><span>已收藏</span></div>
+      </div>
+
+      <div class="qd-workbench">
+        <aside class="qd-sidebar">
+          <div class="qd-toolbar">
+            <input id="qdSearch" type="search" placeholder="搜索演示名称、知识点或关键词…" aria-label="搜索题目演示">
+            <div class="qd-selects">
+              <select id="qdSubject" aria-label="学科筛选"><option value="">全部学科</option></select>
+              <select id="qdSource" aria-label="出处筛选"><option value="">全部出处</option></select>
+            </div>
+            <div class="qd-quick" id="qdQuick" aria-label="学科快捷筛选" hidden></div>
+          </div>
+          <div class="qd-recent" id="qdRecent" hidden></div>
+          <h2 class="sr-only">题目演示列表</h2>
+          <div class="qd-list" id="qdList"></div>
+        </aside>
+
+        <section class="qd-main">
+          <div class="qd-empty" id="qdEmpty">
+            <div class="qd-empty-mark">▶</div>
+            <h2>选择一道题目演示</h2>
+            <p>从左侧列表选择动画，播放、全屏与笔记都会在当前页完成。</p>
+          </div>
+
+          <div class="qd-stage" id="qdStage" hidden>
+            <div class="qd-stage-head">
+              <div>
+                <h2 id="qdStageTitle">题目演示</h2>
+                <div class="qd-stage-meta" id="qdStageMeta"></div>
+              </div>
+              <div class="qd-stage-actions">
+                <button class="btn sm" id="qdFavorite" aria-pressed="false">☆ 收藏</button>
+                <button class="btn sm" id="qdReplay">重新播放</button>
+                <button class="btn sm" id="qdFullscreen">全屏</button>
+                <a class="btn sm" id="qdNewWindow" href="#" target="_blank" rel="noopener">新窗口</a>
+                <button class="btn sm" id="qdClose" aria-label="关闭演示">关闭 ✕</button>
+              </div>
+            </div>
+            <button class="qd-full-exit" id="qdFullExit" hidden aria-label="退出全屏">退出全屏 ✕</button>
+            <div class="qd-frame-wrap" id="qdFrameWrap">
+              <div class="qd-loading" id="qdLoading">动画加载中…</div>
+              <iframe id="qdFrame" title="题目演示动画" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin" referrerpolicy="no-referrer"></iframe>
+            </div>
+            <div class="qd-info" id="qdInfo"></div>
+            <div class="qd-related" id="qdRelated" hidden></div>
+            <div class="qd-notes">
+              <div class="explain-head"><h3>我的笔记</h3><span class="qd-note-count" id="qdNoteCount">0 条</span></div>
+              <textarea id="qdNoteInput" rows="3" placeholder="记录这道题目演示的关键结论或疑问…"></textarea>
+              <div class="qd-note-actions">
+                <button class="btn sm primary" id="qdNoteSave">保存笔记</button>
+                <span class="qd-note-status" id="qdNoteStatus" role="alert" hidden></span>
+              </div>
+              <div class="qd-note-list" id="qdNoteList"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+  <script src="/js/shield.js?v=1"></script>
+  <script src="/js/protect.js?v=1"></script>
+  <script src="/js/utils.js?v=utils2"></script>
+  <script src="/js/visitor.js"></script>
+  <script src="/js/layout.js?v=19"></script>
+  <script src="/js/motion.js"></script>
+  <script src="/js/ambient.js"></script>
+  <script src="/js/seo.js?v=seo4"></script>
+  <script src="/js/question-demo-app.js?v=seo4"></script>
+  <script src="/js/pwa.js?v=1" defer></script>
+</body>
+</html>

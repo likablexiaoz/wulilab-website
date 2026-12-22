@@ -1,0 +1,22 @@
+# 个人工作区与本地调试数据
+.workbuddy/
+*.log
+node_modules/
+
+# 部署包与历史归档
+*.zip
+*.tar.gz
+*.tgz
+
+# 大型第三方离线引擎（部署时从线上同步，约 560MB）
+web/phet/
+web/geogebra/
+
+# 本地数据库与用户数据（含账号信息，不入库）
+cms-backend/data/
+
+# Android 原生工程与历史 PHP 站点（Android 另有独立仓库）
+app/
+php-site/
+.github/
+公众号推文/

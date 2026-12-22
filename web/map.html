@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>章节地图｜物理动画实验室</title>
+  <meta name="description" content="按册次与章节查看演示地图，快速定位学习路径。">
+  <meta name="keywords" content="物理章节地图,学习路径,教材同步">
+  <meta name="theme-color" content="#147A4E">
+  <link rel="canonical" href="/map">
+  <link rel="stylesheet" href="/css/tokens.css?wide=5">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css?v=2">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css?gutter=3">
+  <link rel="stylesheet" href="/css/ambient.css?stars=3">
+  <link rel="stylesheet" href="/css/theme.css?v=32">
+  <link rel="stylesheet" href="/css/design-system.css?v=ds10">
+  <link rel="stylesheet" href="/css/bento-lab.css?v=bl2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="物理动画">
+</head>
+<body>
+  <div class="ambient left" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span>
+    <span class="orbit orbit-1"></span><span class="orbit orbit-2"></span><span class="readout"></span><span class="readout"></span>
+  </div>
+  <div class="ambient right" aria-hidden="true">
+    <span class="starfield sf-1"></span><span class="starfield sf-2"></span><span class="starfield sf-3"></span>
+    <span class="orbit orbit-1"></span><span class="orbit orbit-2"></span><span class="readout"></span><span class="readout"></span>
+  </div>
+
+  <div data-slot="header"></div>
+  <main class="site-main">
+    <div class="container">
+      <nav class="crumb" aria-label="面包屑"><ol><li><a href="/index.html">首页</a></li><li><span>章节地图</span></li></ol></nav>
+      <div class="page-head">
+        <span class="eyebrow">MAP · 学习路径</span>
+        <h1>章节地图</h1>
+        <p class="lede">按册次与章节查看演示分布，点开任意节点即可进入对应动画。</p>
+      </div>
+      <div class="map-toolbar">
+        <label for="mapBook">册次</label>
+        <select id="mapBook" class="sel"><option value="">全部册次</option></select>
+      </div>
+      <div id="mapChapters" class="map-grid"></div>
+    </div>
+  </main>
+  <div data-slot="footer"></div>
+  <script src="/js/utils.js?v=utils2"></script>
+  <script src="/js/visitor.js"></script>
+  <script src="/js/layout.js?v=19"></script>
+  <script src="/js/map-app.js?v=seo2"></script>
+  <script src="/js/pwa.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>正在跳转统一登录｜CMS Admin</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="/admin/design-system.css?v=ds3">
+  <link rel="stylesheet" href="/admin/admin-premium.css?v=ap3">
+  <link rel="stylesheet" href="/admin/tcloud.css?v=tc2">
+  <link rel="stylesheet" href="/admin/forest-admin.css?v=fa3">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px;
+      font: 14px/1.7 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #023c2d;
+      background:
+        radial-gradient(520px 360px at 10% 4%, rgba(185, 238, 154, .55), transparent 62%),
+        radial-gradient(480px 340px at 90% 94%, rgba(155, 230, 184, .50), transparent 64%),
+        linear-gradient(160deg, #f4faf6, #edf7f0 52%, #e9f4ec); }
+    .redirect-card { width: min(420px, 100%); padding: 30px 28px; text-align: center;
+      border: 1px solid rgba(20, 122, 78, .18); border-radius: 20px;
+      background: linear-gradient(160deg, #ffffff, #f5fcf7);
+      box-shadow: 0 24px 60px rgba(2, 60, 45, .14); }
+    .redirect-card .logo { width: 48px; height: 48px; margin: 0 auto 14px; display: grid; place-items: center;
+      border-radius: 14px; background: linear-gradient(140deg, #d4f7b8, #9be6b8 55%, #58e481);
+      color: #023c2d; font-weight: 800; font-size: 20px; }
+    .redirect-card h1 { margin: 0 0 6px; font-size: 19px; color: #023c2d; }
+    .redirect-card p { margin: 0 0 16px; color: #3b564a; font-size: 13px; }
+    .redirect-card a { display: inline-flex; align-items: center; justify-content: center;
+      min-height: 42px; padding: 8px 18px; border-radius: 11px;
+      background: linear-gradient(100deg, #147a4e, #0b6840 52%, #0e7490); color: #ffffff;
+      font-weight: 700; text-decoration: none; }
+    .spin { width: 26px; height: 26px; margin: 0 auto 14px; border-radius: 50%;
+      border: 2px solid #cfe6d7; border-top-color: #147a4e;
+      animation: spin .9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="redirect-card">
+    <div class="logo" aria-hidden="true">物</div>
+    <div class="spin" aria-hidden="true"></div>
+    <h1>正在前往统一登录</h1>
+    <p>管理员账号与教师、学生共用统一登录入口，登录后自动进入内容管理后台。</p>
+    <a href="/login?next=/admin">立即前往登录</a>
+  </main>
+  <script>location.replace('/login?next=/admin');</script>
+</body>
+</html>
