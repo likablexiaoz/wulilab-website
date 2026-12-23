@@ -49,13 +49,13 @@ function check(name, cond, detail) {
   const demoPage = fs.readFileSync(path.join(root, 'web/demo.html'), 'utf8');
   const learnPage = fs.readFileSync(path.join(root, 'web/learn.html'), 'utf8');
   const qdCss = fs.readFileSync(path.join(root, 'web/css/question-demo.css'), 'utf8');
-  check('移动端演示动画与按钮布局适配存在', demoFrame.indexOf('52svh') >= 0 &&
+  check('移动端演示动画与按钮布局适配存在', demoFrame.indexOf('49svh') >= 0 &&
     demoFrame.indexOf('grid-template-columns: repeat(3, minmax(0, 1fr))') >= 0 &&
     demoFrame.indexOf('render-stage:not(.is-fullscreen)') >= 0 && demoFrame.indexOf('.teach-nav-btn') >= 0 &&
-    demoPage.indexOf('demo-frame.css?v=frame2') >= 0 &&
+    demoPage.indexOf('demo-frame.css?v=frame3') >= 0 &&
     qdCss.indexOf('56svh') >= 0 && learnPage.indexOf('question-demo.css?v=mob1') >= 0);
-  check('演示动画舞台缩小 10%', demoFrame.indexOf('width: 90%; margin-inline: auto') >= 0 &&
-    demoFrame.indexOf('clamp(288px, 52svh, 486px)') >= 0);
+  check('演示动画舞台累计缩小 15%', demoFrame.indexOf('width: 85%; margin-inline: auto') >= 0 &&
+    demoFrame.indexOf('clamp(272px, 49svh, 459px)') >= 0);
   const webDir = path.join(__dirname, '..', '..', 'web');
   const adminDir = path.join(__dirname, '..', '..', 'cms-backend', 'admin');
   const webPages = fs.readdirSync(webDir).filter((f) => f.endsWith('.html') && !f.startsWith('__'));
