@@ -49,16 +49,16 @@ function check(name, cond, detail) {
   const demoPage = fs.readFileSync(path.join(root, 'web/demo.html'), 'utf8');
   const learnPage = fs.readFileSync(path.join(root, 'web/learn.html'), 'utf8');
   const qdCss = fs.readFileSync(path.join(root, 'web/css/question-demo.css'), 'utf8');
-  check('移动端演示动画与按钮布局适配存在', demoFrame.indexOf('43svh') >= 0 &&
+  check('移动端演示动画与按钮布局适配存在', demoFrame.indexOf('37svh') >= 0 &&
     demoFrame.indexOf('grid-template-columns: repeat(3, minmax(0, 1fr))') >= 0 &&
     demoFrame.indexOf('render-stage:not(.is-fullscreen)') >= 0 && demoFrame.indexOf('.teach-nav-btn') >= 0 &&
-    demoPage.indexOf('demo-frame.css?v=frame4') >= 0 &&
+    demoPage.indexOf('demo-frame.css?v=frame5') >= 0 &&
     qdCss.indexOf('56svh') >= 0 && learnPage.indexOf('question-demo.css?v=mob1') >= 0);
-  check('演示动画舞台累计缩小 25% 且全屏/旧浏览器兼容', demoFrame.indexOf('width: 75%; max-width: 100%') >= 0 &&
-    demoFrame.indexOf('clamp(240px, 43svh, 405px)') >= 0 &&
+  check('演示动画舞台累计缩小 35% 且全屏/旧浏览器兼容', demoFrame.indexOf('width: 65%; max-width: 100%') >= 0 &&
+    demoFrame.indexOf('clamp(208px, 37svh, 351px)') >= 0 &&
     demoFrame.indexOf('@supports not (aspect-ratio: 16/9)') >= 0 &&
-    demoFrame.indexOf('padding-top: 42.1875%') >= 0 &&
-    demoFrame.indexOf('is-fullscreen') >= 0 && demoFrame.indexOf('width: 100%; max-width: none; margin: 0;') >= 0);
+    demoFrame.indexOf('padding-top: 36.5625%') >= 0 &&
+    demoFrame.indexOf('width: 100%; max-width: none; margin: 0;') >= 0);
   const webDir = path.join(__dirname, '..', '..', 'web');
   const adminDir = path.join(__dirname, '..', '..', 'cms-backend', 'admin');
   const webPages = fs.readdirSync(webDir).filter((f) => f.endsWith('.html') && !f.startsWith('__'));
