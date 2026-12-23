@@ -3,7 +3,7 @@
    ============================================================ */
 .render-toolbar {
   display: flex; align-items: center; gap: var(--sp-2);
-  width: 90%; margin-inline: auto;
+  width: 85%; margin-inline: auto;
   margin-bottom: var(--sp-2); padding: var(--sp-1) var(--sp-2);
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
   flex-wrap: wrap;
@@ -33,7 +33,7 @@
 .demo-note-status { margin: var(--sp-1) 0 0; color: var(--primary); font-size: var(--fs-12); }
 
 .render-stage {
-  position: relative; width: 90%; margin-inline: auto; aspect-ratio: 16/9;
+  position: relative; width: 85%; margin-inline: auto; aspect-ratio: 16/9;
   background: var(--surface-2);
   border: 1px solid var(--border); border-radius: var(--radius);
   overflow: hidden; box-shadow: var(--shadow-md);
@@ -187,8 +187,8 @@
   /* ---------- 动画舞台：非全屏时也给出足够的纵向可视高度 ---------- */
   body .render-stage:not(.is-fullscreen) {
     width: 100%;
-    aspect-ratio: auto;    height: clamp(288px, 52vh, 486px);
-    height: clamp(288px, 52svh, 486px); /* 小视口单位：地址栏收放不改变高度，避免动画重复重载；较桌面版整体缩小约 10% */
+    aspect-ratio: auto;    height: clamp(272px, 49vh, 459px);
+    height: clamp(272px, 49svh, 459px); /* 小视口单位：地址栏收放不改变高度，避免动画重复重载；较原尺寸累计缩小约 15% */
     border-radius: 16px;
   }
   body .render-stage.is-fullscreen {
@@ -255,7 +255,7 @@
 /* 横屏手机：按可用高度取值，避免舞台被裁出屏幕 */
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
   body .render-stage:not(.is-fullscreen) {
-    height: clamp(198px, 64vh, 324px);
-    height: clamp(198px, 64svh, 324px);
+    height: clamp(187px, 60vh, 306px);
+    height: clamp(187px, 60svh, 306px);
   }
 }
